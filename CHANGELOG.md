@@ -1,5 +1,52 @@
 # Changelog
 
+## 0.2.7 — 2026-12-07
+
+桌面启动动画与深浅主题版本，在 v0.2.6 界面系统重构的基础上补齐真实桌面上的启动体验。
+
+### Added
+
+- 新增桌面沉浸式启动动画：独立透明窗口、逐像素透明、无边框、置顶且不占任务栏；尺寸与位置和主窗口完全一致，结束时由原生层显示主窗口并关闭启动窗口。
+- 深色 / 浅色两套启动动画材质与颜色；启动时读取 `settings.theme`，`system` 通过 `prefers-color-scheme` 解析，与主窗口 `resolveTheme` 使用同一规则。
+- `splash_theme` Tauri 命令；`SRL_SKIP_SPLASH=1` 可跳过动画；9 秒安全超时兜底；`prefers-reduced-motion` 压缩为 1.4 秒淡入。
+- 浏览器预览页 `scripts/splash-preview.html` 与冻结帧参数（`theme` / `t` / `wall`），便于逐帧检查两套主题。
+- 文档 `docs/SPLASH.md` 与英文版 `docs/SPLASH.en.md`。
+
+### Changed
+
+- 缓存层按设备像素比分配画布，修复 Retina 上玻璃与主界面骨架右侧/底部被裁切产生的硬接缝。
+- 主画布 DPR 上限调整为 1.25；开场冷光改为 CSS 合成层；标题预渲染为带阴影的小精灵；折射光带增加纵向淡出并裁剪到圆角面板内；外圈辉光收细。
+- 版本统一为 0.2.7（`Cargo.toml` / `Cargo.lock` / `package.json` / `package-lock.json` / `tauri.conf.json`）；README、Release 说明与 Windows 便携包说明同步更新。
+
+### Performance
+
+- 启动动画在 1200×780、DPR 1.5 的 Playwright 测量中从约 41 fps 提升到稳定 60 fps（6 秒内 0–1 次掉帧）；主要收益来自移除 Canvas 中每帧约 200 万像素的 `lighter` 冷光合成。
+
+### Tests
+
+- 前端 61 项测试通过；`npm run build` 通过；`cargo clippy -p sr-launcher --all-targets -- -D warnings` 通过。
+- 真实 macOS 应用启动验证：日志确认 `splash requested appearance theme=light`，约 5.6 秒完成交接；录屏抽帧确认浅色动画、原版 Logo 与最终浅色界面。
+
+### Known limitations
+
+- Windows 与 Linux 的透明窗口、多显示器与 DPI 行为仍以 CI 构建检查为主，未在本轮于真实设备上完整复测。
+- 浅色模式下原始白色 Logo 在极端浅色壁纸上的对比度取决于桌面背景；按产品要求不改色。
+
+## 0.2.6 — 2026-11-18
+
+界面系统重构与启动器更新检查版本，后端下载、实例数据与启动流程保持不变。
+
+### Added
+
+- 启动时检查 GitHub 最新 Release；发现新版本时弹窗询问，支持镜像下载、SHA-256 校验、按平台安装并重启。
+- 设置页手动检查更新与“已是最新版本”提示。
+
+### Changed
+
+- 统一字体、间距、颜色、圆角与组件；首页围绕启动按钮，实例改为列表，弹窗与菜单更稳定。
+- 设置改为单列折叠分组；52FRP、CurseForge、DeepSeek 收进“API 与集成”。
+- 账号头像完整显示；路径复制按钮不再溢出；导入实例改用原生 ZIP 选择器并自动检查。
+
 ## 0.2.5 — 2026-11-13
 
 稳定性、性能与 Bug 修复版本。不新增功能，收敛日志采集、任务取消、文件事务和 Windows 文件替换的安全性。

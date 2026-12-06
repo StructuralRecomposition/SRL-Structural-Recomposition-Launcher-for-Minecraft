@@ -1,4 +1,5 @@
 mod commands;
+mod splash;
 mod state;
 mod update;
 
@@ -120,6 +121,10 @@ pub fn run() {
             };
             app.manage(state.clone());
 
+            // Create the desktop splash on top of the hidden main window. It
+            // hands back to `splash::finish` when the animation completes.
+            splash::open(&handle);
+
             // Persist task history periodically; active tasks become
             // "interrupted" on the next start instead of being replayed.
             {
@@ -175,6 +180,8 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            splash::splash_finish,
+            splash::splash_theme,
             commands::get_bootstrap,
             commands::get_settings,
             commands::update_settings,

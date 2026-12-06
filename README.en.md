@@ -19,14 +19,14 @@
 
 > **Microsoft login:** due to current development constraints, SRL cannot yet offer out-of-the-box Microsoft sign-in. You currently need to register your own Azure application, obtain a `client id` and enter it in Settings; the login entry is explicitly disabled until then.
 
-> **Current version: `v0.2.6` (interface system refresh)** — installers, screenshots and checksums are on [GitHub Releases](https://github.com/StructuralRecomposition/SRL-Structural-Recomposition-Launcher-for-Minecraft/releases/tag/v0.2.6).
+> **Current version: `v0.2.7` (desktop launch animation · light & dark themes)** — installers, screenshots and checksums are on [GitHub Releases](https://github.com/StructuralRecomposition/SRL-Structural-Recomposition-Launcher-for-Minecraft/releases/tag/v0.2.7).
 
-### What's new in v0.2.6
+### What's new in v0.2.7
 
-- **New interface.** Consistent type, spacing, colour and components; the home screen focuses on one launch action, instances use a list, dialogs and menus behave predictably.
-- **Simpler settings.** One column with collapsible groups; 52FRP, CurseForge and DeepSeek now live under one “API & integrations” section.
-- **Small fixes.** Account avatars render fully, path copy buttons stay inside their card, and instance import uses a native ZIP picker with automatic inspection.
-- **Launcher updates.** Checks the latest GitHub Release on every start, asks before updating, downloads through mirrors, verifies SHA-256, installs and restarts. Manual check is in Settings.
+- **Desktop launch animation.** The start-up sequence runs in a real transparent window: your wallpaper stays visible while a glass panel, geometric fragments and a scan light assemble in place, then hand over seamlessly to the launcher (see [`docs/SPLASH.en.md`](docs/SPLASH.en.md)).
+- **Light and dark variants.** The animation follows `settings.theme`; `system` follows the OS appearance using the same rule as the main window.
+- **Smoother and cleaner.** The opening haze now runs on the compositor at a stable 60 fps; fixed a Retina cache seam and the visible edge of the refraction band, and softened the outer bloom.
+- **Keeps the v0.2.6 interface refresh.** Unified type, spacing, colour and components; single-column settings with 52FRP / CurseForge / DeepSeek under “API & integrations”; GitHub update checks with mirror download and SHA-256 verification.
 - **Builds.** macOS universal DMG, Windows x64 portable ZIP, Linux amd64 deb / AppImage.
 
 See [CHANGELOG.md](CHANGELOG.md) for older releases.
@@ -109,10 +109,10 @@ See [CHANGELOG.md](CHANGELOG.md) for older releases.
 
 | Platform | File |
 |---|---|
-| macOS 10.15+ | `SRL_0.2.6_universal.dmg` (Intel + Apple Silicon, unsigned) |
-| Windows 10/11 x64 | `SRL_0.2.6_windows-x64-portable.zip` |
-| Linux x64 | `SRL_0.2.6_amd64.deb` |
-| Linux x64 | `SRL_0.2.6_amd64.AppImage` |
+| macOS 10.15+ | `SRL_0.2.7_universal.dmg` (Intel + Apple Silicon, unsigned) |
+| Windows 10/11 x64 | `SRL_0.2.7_windows-x64-portable.zip` |
+| Linux x64 | `SRL_0.2.7_amd64.deb` |
+| Linux x64 | `SRL_0.2.7_amd64.AppImage` |
 
 Checksums: `SHA256SUMS` in the release assets.
 
@@ -131,7 +131,7 @@ Extract the whole ZIP and run `Install.cmd` (no administrator rights required), 
 ### Linux
 
 ```bash
-sudo apt install ./SRL_0.2.6_amd64.deb
+sudo apt install ./SRL_0.2.7_amd64.deb
 ```
 
 or run the AppImage. WebKitGTK 4.1 and GTK 3 are required.
@@ -164,7 +164,7 @@ cargo clippy --workspace --all-targets -- -D warnings
 
 The suite covers version resolution, download resume/checksum/atomic writes, instance import/export, Modrinth and CurseForge modpack export (including real-network tests), FRPC bundle extraction, and the React UI.
 
-Current baseline: 264 Rust library tests + 2 launch integration tests pass, plus 50 frontend tests. `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `tsc -b` and `vite build` pass. The v0.2.5 GitHub Actions run passed quality, security audit, Linux, Windows, macOS universal and release.
+Current baseline: 264 Rust library tests + 2 launch integration tests pass, plus 61 frontend tests. `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `tsc -b` and `vite build` pass. The v0.2.6 GitHub Actions run passed quality, security audit, Linux, Windows, macOS universal and release.
 
 ## Project layout
 

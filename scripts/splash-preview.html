@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>SRL splash preview (desktop stand-in)</title>
+    <style>
+      /* A stand-in desktop so the transparent splash can be reviewed in a
+         normal browser. Never shipped in the app bundle. */
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background:
+          radial-gradient(1200px 700px at 18% 12%, #2a4a63 0%, transparent 60%),
+          radial-gradient(900px 600px at 82% 78%, #4a3350 0%, transparent 62%),
+          linear-gradient(135deg, #0e1a26 0%, #16232f 45%, #0d1420 100%);
+        font-family: "Segoe UI", -apple-system, sans-serif;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 64px 64px;
+        opacity: 0.5;
+      }
+      .wallpaper-label {
+        position: fixed;
+        right: 18px;
+        bottom: 14px;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        color: rgba(255, 255, 255, 0.28);
+        text-transform: uppercase;
+        pointer-events: none;
+      }
+      body.light-wall {
+        background:
+          radial-gradient(1200px 700px at 18% 12%, #dbe7ee 0%, transparent 60%),
+          radial-gradient(900px 600px at 82% 78%, #e7e0ef 0%, transparent 62%),
+          linear-gradient(135deg, #eef3f6 0%, #f7f9fa 45%, #e9eef3 100%);
+      }
+      body.light-wall::before {
+        background-image: linear-gradient(rgba(20, 40, 55, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(20, 40, 55, 0.04) 1px, transparent 1px);
+      }
+      body.light-wall .wallpaper-label {
+        color: rgba(20, 40, 55, 0.35);
+      }
+      iframe {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: transparent;
+      }
+    </style>
+  </head>
+  <body>
+    <iframe id="splash" title="SRL splash"></iframe>
+    <div class="wallpaper-label">desktop stand-in · wallpaper must stay visible</div>
+    <script>
+      // Forward preview params (`theme`, `t`, `wall`) to the splash page so a
+      // single URL can freeze any beat in either appearance.
+      const params = new URLSearchParams(location.search);
+      if (params.get("wall") === "light") document.body.classList.add("light-wall");
+      document.getElementById("splash").src = `/splash.html${location.search}`;
+    </script>
+  </body>
+</html>

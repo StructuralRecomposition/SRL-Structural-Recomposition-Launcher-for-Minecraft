@@ -21,14 +21,14 @@
 
 **English:** SRL (Structural Recomposition Launcher) is an independent, local-first Minecraft: Java Edition launcher built with Rust, Tauri 2, React and TypeScript. It focuses on verifiable downloads, real process launching, clear diagnostics, and honest capability boundaries. No telemetry, no proprietary game files, MIT licensed.
 
-> **当前版本：`v0.2.6`（界面系统重构）** · 使用 52FRP 开放 API；安装包、截图与校验值见 [GitHub Releases](https://github.com/StructuralRecomposition/SRL-Structural-Recomposition-Launcher-for-Minecraft/releases/tag/v0.2.6)。
+> **当前版本：`v0.2.7`（桌面启动动画 · 深浅双主题）** · 使用 52FRP 开放 API；安装包、截图与校验值见 [GitHub Releases](https://github.com/StructuralRecomposition/SRL-Structural-Recomposition-Launcher-for-Minecraft/releases/tag/v0.2.7)。
 
-### v0.2.6 更新内容
+### v0.2.7 更新内容
 
-- **全新界面。** 统一字体、间距、颜色与组件；首页以启动按钮为唯一重点，实例改为列表，弹窗与菜单更稳定。
-- **设置更简洁。** 设置改为单列分组；下载、网络、API 与存储按需展开，52FRP / CurseForge / DeepSeek 收进同一个“API 与集成”栏目。
-- **更好用的小细节。** 账号头像完整显示；路径复制按钮不再溢出；导入实例时直接选择 ZIP，自动检查，不用手动填路径。
-- **启动器更新。** 每次启动自动检查 GitHub 最新 Release；发现新版本时询问是否更新，支持镜像下载、SHA-256 校验，并按平台安装和重启。设置里也可以手动检查。
+- **桌面沉浸式启动动画。** 启动动画运行在真正的透明窗口上：桌面壁纸始终可见，玻璃面板、几何碎片与扫描光在原位成形，随后无缝交接主界面（详见 `docs/SPLASH.md`）。
+- **深浅双主题。** 根据 `settings.theme` 自动选择深色或浅色动画；`system` 跟随系统外观，与主界面使用同一套判定规则。
+- **更顺滑、更干净。** 开场冷光交给合成层处理，实测稳定 60fps；修复 Retina 缓存裁切接缝与折射光带边缘，外圈辉光也更克制。
+- **延续 v0.2.6 的界面系统重构。** 统一字体、间距、颜色与组件；设置单列分组，52FRP / CurseForge / DeepSeek 收进“API 与集成”；启动时检查 GitHub 更新并支持镜像下载与 SHA-256 校验。
 - **构建。** macOS Universal DMG、Windows x64 便携 ZIP、Linux amd64 deb / AppImage。
 
 历史更新见 [CHANGELOG.md](CHANGELOG.md)。
@@ -226,21 +226,21 @@
 
 ## 下载与安装
 
-### v0.2.6 下载
+### v0.2.7 下载
 
 已构建好的安装包直接放在 GitHub Release，点开即可下载：
 
-**https://github.com/StructuralRecomposition/SRL-Structural-Recomposition-Launcher-for-Minecraft/releases/tag/v0.2.6**
+**https://github.com/StructuralRecomposition/SRL-Structural-Recomposition-Launcher-for-Minecraft/releases/tag/v0.2.7**
 
 | 平台 | 文件 | 说明 |
 |---|---|---|
-| macOS 10.15+ | `SRL_0.2.6_universal.dmg` | Intel + Apple Silicon，未签名、未公证 |
-| Windows 10/11 x64 | `SRL_0.2.6_windows-x64-portable.zip` | 需要 WebView2 Runtime；解压后运行 `Install.cmd` |
-| Linux x64 | `SRL_0.2.6_amd64.deb` | 需要 WebKitGTK 4.1 等运行库 |
-| Linux x64 | `SRL_0.2.6_amd64.AppImage` | 免安装；需要 FUSE 或 `--appimage-extract-and-run` |
+| macOS 10.15+ | `SRL_0.2.7_universal.dmg` | Intel + Apple Silicon，未签名、未公证 |
+| Windows 10/11 x64 | `SRL_0.2.7_windows-x64-portable.zip` | 需要 WebView2 Runtime；解压后运行 `Install.cmd` |
+| Linux x64 | `SRL_0.2.7_amd64.deb` | 需要 WebKitGTK 4.1 等运行库 |
+| Linux x64 | `SRL_0.2.7_amd64.AppImage` | 免安装；需要 FUSE 或 `--appimage-extract-and-run` |
 | 校验 | `SHA256SUMS` | 所有附件的 SHA-256 |
 
-> 维护者复核用构建产物保存在本地 `release/v0.2.6/`；普通用户直接下载 Release 附件即可。后续版本可用 [`.github/workflows/build-installers.yml`](.github/workflows/build-installers.yml) 构建。
+> Release 附件由 [`.github/workflows/release.yml`](.github/workflows/release.yml) 在 tag 上构建；本地 `release/v0.2.7/` 仅保存复核副本。
 
 ### 首次运行
 
@@ -263,7 +263,7 @@ xattr -dr com.apple.quarantine /Applications/SRL.app
 **Linux**
 
 ```bash
-sudo apt install ./SRL_0.2.6_amd64.deb
+sudo apt install ./SRL_0.2.7_amd64.deb
 ```
 
 ### 第一次使用
@@ -328,7 +328,7 @@ npm run tauri build -- --bundles nsis,msi
 
 ```bash
 cargo test --workspace --all-targets  # 264 项库测试 + 2 项启动集成通过；真实网络/下载测试默认忽略
-npx vitest run                        # 50 项前端测试
+npx vitest run                        # 61 项前端测试
 cargo check --workspace               # Tauri 命令层编译检查
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
@@ -347,7 +347,7 @@ cargo test -p sr-core --test server_status_network -- --ignored --nocapture
 当前质量基线：
 
 - Rust：264 项库测试 + 2 项启动集成通过；需真实网络 / 下载的测试默认忽略。
-- 前端：50 项通过（Vitest + Testing Library）。
+- 前端：61 项通过（Vitest + Testing Library）。
 - `cargo fmt --check`、`cargo clippy --workspace --all-targets -- -D warnings`、`tsc -b`、`vite build` 通过。
 - GitHub Actions v0.2.5：quality、Security audit、Linux、Windows、macOS universal 与 Release 全部通过。
 - 发布前运行 `node scripts/verify-no-secrets.mjs` 与 `bash scripts/verify-clean-bundle.sh <SRL.app>`。

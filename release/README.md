@@ -2,16 +2,16 @@
 
 **简体中文** · [English](README.en.md)
 
-当前源码版本：**v0.2.6 界面系统重构版**（新设计系统 · 更简洁的设置 · 启动器更新检查）
+当前源码版本：**v0.2.7 桌面启动动画版**（深浅双主题 · 透明窗口启动动画 · 60fps · 延续界面系统重构）
 
 正式发布以 GitHub Releases 为准；本目录仅保留本地验证产物与说明。
 
 | 平台 | 文件 |
 |---|---|
-| macOS（Intel + Apple Silicon） | `SRL_0.2.6_universal.dmg` |
-| Windows 10/11 x64 | `SRL_0.2.6_windows-x64-portable.zip` |
-| Linux x64（Debian / Ubuntu） | `SRL_0.2.6_amd64.deb` |
-| Linux x64（通用） | `SRL_0.2.6_amd64.AppImage` |
+| macOS（Intel + Apple Silicon） | `SRL_0.2.7_universal.dmg` |
+| Windows 10/11 x64 | `SRL_0.2.7_windows-x64-portable.zip` |
+| Linux x64（Debian / Ubuntu） | `SRL_0.2.7_amd64.deb` |
+| Linux x64（通用） | `SRL_0.2.7_amd64.AppImage` |
 
 校验值见 `SHA256SUMS`。
 
@@ -32,7 +32,7 @@ xattr -dr com.apple.quarantine /Applications/SRL.app
 ### Linux
 
 ```bash
-sudo apt install ./SRL_0.2.6_amd64.deb
+sudo apt install ./SRL_0.2.7_amd64.deb
 ```
 
 或运行 AppImage；需要 WebKitGTK 4.1 与 GTK 3。
@@ -42,12 +42,12 @@ sudo apt install ./SRL_0.2.6_amd64.deb
 - 安装包由 GitHub Actions 在对应 tag 上构建；本地文件仅用于验证，不替代 Release 附件。
 - 本版本不包含签名或公证；校验值以发布附件中的 `SHA256SUMS` 为准。
 
-## v0.2.6 更新
+## v0.2.7 更新
 
-- 全新界面：统一字体、间距、颜色和组件；主按钮改为经典黑白。
-- 设置页更简洁：下载、网络、API、存储均可折叠；52FRP / CurseForge / DeepSeek 收进“API 与集成”。
-- 修复路径复制按钮溢出、账号头像显示不完整；导入实例改用原生文件选择器。
-- 新增启动器更新检查：启动时自动检查 GitHub Release，支持镜像下载、SHA-256 校验、安装并重启。
+- 新增桌面沉浸式启动动画：真实透明窗口，桌面壁纸始终可见。
+- 深色 / 浅色两套动画，按 `settings.theme` 自动选择，`system` 跟随系统。
+- 开场冷光改为合成层，实测 60fps；修复 Retina 缓存接缝与折射光带边缘。
+- 延续 v0.2.6 界面系统重构、设置折叠分组与启动器更新检查。
 - 三平台安装包：macOS Universal DMG、Windows x64 便携 ZIP、Linux deb / AppImage。
 
 ## 数据位置
