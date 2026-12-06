@@ -31,7 +31,7 @@
 
 ## 验证
 
-- 前端 61 项测试通过；`npm run build`、`cargo clippy -p sr-launcher --all-targets -- -D warnings` 通过。
+- 前端 61 项测试通过；`npm run build`、`cargo clippy --workspace --all-targets -- -D warnings` 通过；`cargo audit` 无未修复漏洞（仅保留上游允许的未维护警告）。
 - 真实 macOS 应用启动日志确认 `splash requested appearance theme=light`，约 5.6 秒完成交接。
 - 录屏抽帧确认浅色动画、原版白色 Logo 与最终浅色主界面；Playwright 1.5x DPR 连续 6 秒测量稳定 60fps。
 - 三平台安装包由 GitHub Actions 在 `v0.2.7` tag 上构建；SHA-256 见 Release 附件。
@@ -77,7 +77,7 @@ This release moves the start-up experience onto the real desktop: a transparent 
 
 ## Verification
 
-- 61 frontend tests pass; `npm run build` and `cargo clippy -p sr-launcher --all-targets -- -D warnings` pass.
+- 61 frontend tests pass; `npm run build` and `cargo clippy --workspace --all-targets -- -D warnings` pass; `cargo audit` reports no unpatched vulnerabilities (only allowed upstream unmaintained warnings).
 - A real macOS launch log confirmed `splash requested appearance theme=light` and the hand-off in about 5.6 s.
 - Recorded frames confirmed the light animation, the original white logo and the final light shell; a 6 s Playwright run at 1.5x DPR held a stable 60 fps.
 - All three platform installers are built by GitHub Actions on the `v0.2.7` tag; see `SHA256SUMS` in the release assets.

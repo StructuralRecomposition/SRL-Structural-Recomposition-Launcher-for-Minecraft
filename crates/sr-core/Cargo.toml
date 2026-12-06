@@ -26,7 +26,6 @@ tar = "0.4"
 toml = "0.8"
 png = "0.18"
 base64 = "0.22"
-x25519-dalek = { version = "2", features = ["static_secrets"] }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["full"] }

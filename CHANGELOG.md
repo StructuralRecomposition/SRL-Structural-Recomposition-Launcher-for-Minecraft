@@ -18,13 +18,17 @@
 - 主画布 DPR 上限调整为 1.25；开场冷光改为 CSS 合成层；标题预渲染为带阴影的小精灵；折射光带增加纵向淡出并裁剪到圆角面板内；外圈辉光收细。
 - 版本统一为 0.2.7（`Cargo.toml` / `Cargo.lock` / `package.json` / `package-lock.json` / `tauri.conf.json`）；README、Release 说明与 Windows 便携包说明同步更新。
 
+### Security
+
+- 更新 `url` 2.5.8 → 2.5.9、`cookie` 0.18.2 → 0.18.3；移除未使用的 `x25519-dalek`（及其 `curve25519-dalek` 依赖），`cargo audit` 不再报告漏洞，仅保留上游未维护/unsound 的允许警告。
+
 ### Performance
 
 - 启动动画在 1200×780、DPR 1.5 的 Playwright 测量中从约 41 fps 提升到稳定 60 fps（6 秒内 0–1 次掉帧）；主要收益来自移除 Canvas 中每帧约 200 万像素的 `lighter` 冷光合成。
 
 ### Tests
 
-- 前端 61 项测试通过；`npm run build` 通过；`cargo clippy -p sr-launcher --all-targets -- -D warnings` 通过。
+- 前端 61 项测试通过；`npm run build`、`cargo clippy --workspace --all-targets -- -D warnings` 通过；`cargo audit` 无未修复漏洞。
 - 真实 macOS 应用启动验证：日志确认 `splash requested appearance theme=light`，约 5.6 秒完成交接；录屏抽帧确认浅色动画、原版 Logo 与最终浅色界面。
 
 ### Known limitations
