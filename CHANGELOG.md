@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.2.8 — 2026-12-07
+## 0.2.7-1 — 2026-12-07
 
-更新可用性修复版本，解决 GitHub 网络不稳定时检查更新卡住的问题。
+`0.2.7` 的第 1 个补丁：更新可用性修复，解决 GitHub 网络不稳定时检查更新卡住的问题。不改变 minor 版本。
 
 ### Fixed
 
@@ -10,7 +10,7 @@
 
 ### Changed
 
-- 版本统一为 0.2.8（`Cargo.toml` / `Cargo.lock` / `package.json` / `package-lock.json` / `tauri.conf.json`）；README、Release 说明与 Windows 便携包说明同步更新。
+- 版本统一为 0.2.7-1（`Cargo.toml` / `Cargo.lock` / `package.json` / `package-lock.json` / `tauri.conf.json`）；更新比较将纯数字后缀（`-1`）视为补丁递增，`0.2.7` 用户能正常收到该补丁；README、Release 说明与 Windows 便携包说明同步更新。
 
 ## 0.2.7 — 2026-12-07
 

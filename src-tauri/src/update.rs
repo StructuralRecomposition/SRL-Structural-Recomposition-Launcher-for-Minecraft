@@ -80,10 +80,16 @@ fn current_version() -> String {
 fn parse_version(value: &str) -> (Vec<u64>, bool) {
     let raw = value.trim().trim_start_matches('v');
     let (core, pre) = raw.split_once('-').unwrap_or((raw, ""));
-    let parts = core
+    let mut parts: Vec<u64> = core
         .split('.')
         .map(|part| part.parse::<u64>().unwrap_or(0))
         .collect();
+    // A purely numeric suffix is a hotfix counter (`0.2.7-1`), not a prerelease:
+    // it must compare as newer than `0.2.7` so patch releases still reach users.
+    if !pre.is_empty() && pre.bytes().all(|b| b.is_ascii_digit()) {
+        parts.push(pre.parse::<u64>().unwrap_or(0));
+        return (parts, false);
+    }
     (parts, !pre.is_empty())
 }
 
@@ -558,4 +564,32 @@ pub async fn apply_update(
         ErrorCode::Unsupported,
         "当前平台不支持自动更新",
     ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn numeric_suffix_is_a_hotfix_bump() {
+        assert!(is_newer("0.2.7-1", "0.2.7"));
+        assert!(is_newer("0.2.7-2", "0.2.7-1"));
+        assert!(!is_newer("0.2.7", "0.2.7-1"));
+        assert!(!is_newer("0.2.7-1", "0.2.7-1"));
+    }
+
+    #[test]
+    fn numeric_suffix_beats_older_minor() {
+        assert!(is_newer("0.2.7-1", "0.2.6"));
+        assert!(is_newer("0.2.8", "0.2.7-1"));
+        assert!(!is_newer("0.2.7-1", "0.2.8"));
+    }
+
+    #[test]
+    fn word_suffix_is_still_a_prerelease() {
+        assert!(!is_newer("0.2.7-beta", "0.2.7"));
+        assert!(is_newer("0.2.7", "0.2.7-beta"));
+        // Pre-release ordering is not compared; only final releases supersede them.
+        assert!(!is_newer("0.2.7-beta1", "0.2.7-alpha"));
+    }
 }

@@ -21,9 +21,9 @@
 
 **English:** SRL (Structural Recomposition Launcher) is an independent, local-first Minecraft: Java Edition launcher built with Rust, Tauri 2, React and TypeScript. It focuses on verifiable downloads, real process launching, clear diagnostics, and honest capability boundaries. No telemetry, no proprietary game files, MIT licensed.
 
-> **当前版本：`v0.2.8`（更新镜像回退）** · 使用 52FRP 开放 API；安装包、截图与校验值见 [GitHub Releases](https://github.com/StructuralRecomposition/SRL-Structural-Recomposition-Launcher-for-Minecraft/releases/tag/v0.2.8)。
+> **当前版本：`v0.2.7-1`（0.2.7 补丁 1：更新镜像回退）** · 使用 52FRP 开放 API；安装包、截图与校验值见 [GitHub Releases](https://github.com/StructuralRecomposition/SRL-Structural-Recomposition-Launcher-for-Minecraft/releases/tag/v0.2.7-1)。
 
-### v0.2.8 更新内容
+### v0.2.7-1 更新内容（0.2.7 第 1 个补丁）
 
 - **更新检查会探测 GitHub 连接。** 先直连 GitHub API（8 秒超时）；连接失败、被限流或返回错误时，自动改用 `gh-proxy.com` 镜像重新获取 Release 信息，不再因为网络问题卡住更新。
 - **镜像状态可见。** 更新弹窗与设置页会标注“已通过镜像检查”；更新包下载继续镜像优先、官方源回退，并始终校验 SHA-256。
@@ -225,21 +225,21 @@
 
 ## 下载与安装
 
-### v0.2.8 下载
+### v0.2.7-1 下载
 
 已构建好的安装包直接放在 GitHub Release，点开即可下载：
 
-**https://github.com/StructuralRecomposition/SRL-Structural-Recomposition-Launcher-for-Minecraft/releases/tag/v0.2.8**
+**https://github.com/StructuralRecomposition/SRL-Structural-Recomposition-Launcher-for-Minecraft/releases/tag/v0.2.7-1**
 
 | 平台 | 文件 | 说明 |
 |---|---|---|
-| macOS 10.15+ | `SRL_0.2.8_universal.dmg` | Intel + Apple Silicon，未签名、未公证 |
-| Windows 10/11 x64 | `SRL_0.2.8_windows-x64-portable.zip` | 需要 WebView2 Runtime；解压后运行 `Install.cmd` |
-| Linux x64 | `SRL_0.2.8_amd64.deb` | 需要 WebKitGTK 4.1 等运行库 |
-| Linux x64 | `SRL_0.2.8_amd64.AppImage` | 免安装；需要 FUSE 或 `--appimage-extract-and-run` |
+| macOS 10.15+ | `SRL_0.2.7-1_universal.dmg` | Intel + Apple Silicon，未签名、未公证 |
+| Windows 10/11 x64 | `SRL_0.2.7-1_windows-x64-portable.zip` | 需要 WebView2 Runtime；解压后运行 `Install.cmd` |
+| Linux x64 | `SRL_0.2.7-1_amd64.deb` | 需要 WebKitGTK 4.1 等运行库 |
+| Linux x64 | `SRL_0.2.7-1_amd64.AppImage` | 免安装；需要 FUSE 或 `--appimage-extract-and-run` |
 | 校验 | `SHA256SUMS` | 所有附件的 SHA-256 |
 
-> Release 附件由 [`.github/workflows/release.yml`](.github/workflows/release.yml) 在 tag 上构建；本地 `release/v0.2.8/` 仅保存复核副本。
+> Release 附件由 [`.github/workflows/release.yml`](.github/workflows/release.yml) 在 tag 上构建；本地 `release/v0.2.7-1/` 仅保存复核副本。
 
 ### 首次运行
 
@@ -262,7 +262,7 @@ xattr -dr com.apple.quarantine /Applications/SRL.app
 **Linux**
 
 ```bash
-sudo apt install ./SRL_0.2.8_amd64.deb
+sudo apt install ./SRL_0.2.7-1_amd64.deb
 ```
 
 ### 第一次使用

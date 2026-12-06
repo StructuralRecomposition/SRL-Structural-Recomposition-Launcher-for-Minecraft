@@ -2,16 +2,16 @@
 
 **简体中文** · [English](README.en.md)
 
-当前源码版本：**v0.2.8 更新镜像回退版**（GitHub 连接失败自动切换镜像 · 延续桌面启动动画与深浅双主题）
+当前源码版本：**v0.2.7-1**（`0.2.7` 第 1 个补丁 · 更新镜像回退 · 延续桌面启动动画与深浅双主题）
 
 正式发布以 GitHub Releases 为准；本目录仅保留本地验证产物与说明。
 
 | 平台 | 文件 |
 |---|---|
-| macOS（Intel + Apple Silicon） | `SRL_0.2.8_universal.dmg` |
-| Windows 10/11 x64 | `SRL_0.2.8_windows-x64-portable.zip` |
-| Linux x64（Debian / Ubuntu） | `SRL_0.2.8_amd64.deb` |
-| Linux x64（通用） | `SRL_0.2.8_amd64.AppImage` |
+| macOS（Intel + Apple Silicon） | `SRL_0.2.7-1_universal.dmg` |
+| Windows 10/11 x64 | `SRL_0.2.7-1_windows-x64-portable.zip` |
+| Linux x64（Debian / Ubuntu） | `SRL_0.2.7-1_amd64.deb` |
+| Linux x64（通用） | `SRL_0.2.7-1_amd64.AppImage` |
 
 校验值见 `SHA256SUMS`。
 
@@ -32,7 +32,7 @@ xattr -dr com.apple.quarantine /Applications/SRL.app
 ### Linux
 
 ```bash
-sudo apt install ./SRL_0.2.8_amd64.deb
+sudo apt install ./SRL_0.2.7-1_amd64.deb
 ```
 
 或运行 AppImage；需要 WebKitGTK 4.1 与 GTK 3。
@@ -42,7 +42,7 @@ sudo apt install ./SRL_0.2.8_amd64.deb
 - 安装包由 GitHub Actions 在对应 tag 上构建；本地文件仅用于验证，不替代 Release 附件。
 - 本版本不包含签名或公证；校验值以发布附件中的 `SHA256SUMS` 为准。
 
-## v0.2.8 更新
+## v0.2.7-1 更新
 
 - 更新检查先探测 GitHub API（8 秒超时）；失败、限流或错误时自动改用 `gh-proxy.com` 镜像。
 - 更新弹窗与设置页显示“已通过镜像检查”；下载继续镜像优先、官方源回退并校验 SHA-256。
