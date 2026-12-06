@@ -1,4 +1,4 @@
-SRL 0.2.7 - Windows x64 portable build
+SRL 0.2.8 - Windows x64 portable build
 
 This is an unsigned cross-compiled test build. Run Install.cmd (right-click ->
 Run, administrator rights are not required) to copy SRL to %LOCALAPPDATA%\SRL
@@ -33,9 +33,10 @@ Troubleshooting "localhost refused to connect" / blank window:
 This build is unsigned, so Windows SmartScreen may warn. Verify the SHA-256
 next to the ZIP before running.
 
-v0.2.7 adds a desktop launch animation in a transparent window, with dark and
-light variants selected from Settings -> Appearance. The animation follows
-the saved theme; "System" follows the Windows app appearance.
+v0.2.8 makes update checks fall back to a mirror when GitHub is unreachable.
+It keeps the desktop launch animation in a transparent window, with dark and
+light variants selected from Settings -> Appearance; "System" follows the
+Windows app appearance.
 
 The package contains no settings, accounts, chat history, Java, Minecraft
 instances, logs or API keys. First launch creates a clean data directory under

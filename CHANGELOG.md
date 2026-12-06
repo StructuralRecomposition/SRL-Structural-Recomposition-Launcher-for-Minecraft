@@ -1,10 +1,16 @@
 # Changelog
 
-## 未发布
+## 0.2.8 — 2026-12-07
+
+更新可用性修复版本，解决 GitHub 网络不稳定时检查更新卡住的问题。
 
 ### Fixed
 
 - 启动器更新检查先尝试 GitHub API（8 秒超时）；连接失败、限流或返回错误时自动改用 `gh-proxy.com` 镜像重新获取 Release 元数据，并在更新弹窗/设置中标注“已通过镜像检查”。更新包下载仍沿用镜像优先、官方源回退，并继续校验 SHA-256。
+
+### Changed
+
+- 版本统一为 0.2.8（`Cargo.toml` / `Cargo.lock` / `package.json` / `package-lock.json` / `tauri.conf.json`）；README、Release 说明与 Windows 便携包说明同步更新。
 
 ## 0.2.7 — 2026-12-07
 

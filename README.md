@@ -21,14 +21,13 @@
 
 **English:** SRL (Structural Recomposition Launcher) is an independent, local-first Minecraft: Java Edition launcher built with Rust, Tauri 2, React and TypeScript. It focuses on verifiable downloads, real process launching, clear diagnostics, and honest capability boundaries. No telemetry, no proprietary game files, MIT licensed.
 
-> **当前版本：`v0.2.7`（桌面启动动画 · 深浅双主题）** · 使用 52FRP 开放 API；安装包、截图与校验值见 [GitHub Releases](https://github.com/StructuralRecomposition/SRL-Structural-Recomposition-Launcher-for-Minecraft/releases/tag/v0.2.7)。
+> **当前版本：`v0.2.8`（更新镜像回退）** · 使用 52FRP 开放 API；安装包、截图与校验值见 [GitHub Releases](https://github.com/StructuralRecomposition/SRL-Structural-Recomposition-Launcher-for-Minecraft/releases/tag/v0.2.8)。
 
-### v0.2.7 更新内容
+### v0.2.8 更新内容
 
-- **桌面沉浸式启动动画。** 启动动画运行在真正的透明窗口上：桌面壁纸始终可见，玻璃面板、几何碎片与扫描光在原位成形，随后无缝交接主界面（详见 `docs/SPLASH.md`）。
-- **深浅双主题。** 根据 `settings.theme` 自动选择深色或浅色动画；`system` 跟随系统外观，与主界面使用同一套判定规则。
-- **更顺滑、更干净。** 开场冷光交给合成层处理，实测稳定 60fps；修复 Retina 缓存裁切接缝与折射光带边缘，外圈辉光也更克制。
-- **延续 v0.2.6 的界面系统重构。** 统一字体、间距、颜色与组件；设置单列分组，52FRP / CurseForge / DeepSeek 收进“API 与集成”；启动时检查 GitHub 更新并支持镜像下载与 SHA-256 校验。
+- **更新检查会探测 GitHub 连接。** 先直连 GitHub API（8 秒超时）；连接失败、被限流或返回错误时，自动改用 `gh-proxy.com` 镜像重新获取 Release 信息，不再因为网络问题卡住更新。
+- **镜像状态可见。** 更新弹窗与设置页会标注“已通过镜像检查”；更新包下载继续镜像优先、官方源回退，并始终校验 SHA-256。
+- **延续 v0.2.7 桌面启动动画。** 透明窗口、深浅双主题、稳定 60fps、原版 Logo 与 Retina 边缘修复全部保留。
 - **构建。** macOS Universal DMG、Windows x64 便携 ZIP、Linux amd64 deb / AppImage。
 
 历史更新见 [CHANGELOG.md](CHANGELOG.md)。
@@ -226,21 +225,21 @@
 
 ## 下载与安装
 
-### v0.2.7 下载
+### v0.2.8 下载
 
 已构建好的安装包直接放在 GitHub Release，点开即可下载：
 
-**https://github.com/StructuralRecomposition/SRL-Structural-Recomposition-Launcher-for-Minecraft/releases/tag/v0.2.7**
+**https://github.com/StructuralRecomposition/SRL-Structural-Recomposition-Launcher-for-Minecraft/releases/tag/v0.2.8**
 
 | 平台 | 文件 | 说明 |
 |---|---|---|
-| macOS 10.15+ | `SRL_0.2.7_universal.dmg` | Intel + Apple Silicon，未签名、未公证 |
-| Windows 10/11 x64 | `SRL_0.2.7_windows-x64-portable.zip` | 需要 WebView2 Runtime；解压后运行 `Install.cmd` |
-| Linux x64 | `SRL_0.2.7_amd64.deb` | 需要 WebKitGTK 4.1 等运行库 |
-| Linux x64 | `SRL_0.2.7_amd64.AppImage` | 免安装；需要 FUSE 或 `--appimage-extract-and-run` |
+| macOS 10.15+ | `SRL_0.2.8_universal.dmg` | Intel + Apple Silicon，未签名、未公证 |
+| Windows 10/11 x64 | `SRL_0.2.8_windows-x64-portable.zip` | 需要 WebView2 Runtime；解压后运行 `Install.cmd` |
+| Linux x64 | `SRL_0.2.8_amd64.deb` | 需要 WebKitGTK 4.1 等运行库 |
+| Linux x64 | `SRL_0.2.8_amd64.AppImage` | 免安装；需要 FUSE 或 `--appimage-extract-and-run` |
 | 校验 | `SHA256SUMS` | 所有附件的 SHA-256 |
 
-> Release 附件由 [`.github/workflows/release.yml`](.github/workflows/release.yml) 在 tag 上构建；本地 `release/v0.2.7/` 仅保存复核副本。
+> Release 附件由 [`.github/workflows/release.yml`](.github/workflows/release.yml) 在 tag 上构建；本地 `release/v0.2.8/` 仅保存复核副本。
 
 ### 首次运行
 
@@ -263,7 +262,7 @@ xattr -dr com.apple.quarantine /Applications/SRL.app
 **Linux**
 
 ```bash
-sudo apt install ./SRL_0.2.7_amd64.deb
+sudo apt install ./SRL_0.2.8_amd64.deb
 ```
 
 ### 第一次使用
