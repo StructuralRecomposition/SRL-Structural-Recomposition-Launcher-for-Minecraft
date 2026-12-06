@@ -62,4 +62,7 @@ export const EN_MANUAL_5: Record<string, string> = {
   "隐私": "Privacy",
   "账号档案只保存用户名与本地 UUID，令牌仅存于系统凭据库。":
     "Account profiles store only the username and local UUID; tokens live only in the system credential store.",
+  "GitHub 连接失败，已通过镜像检查更新":
+    "GitHub was unreachable; updates were checked through a mirror.",
+  "已通过镜像检查": "checked via mirror",
 };

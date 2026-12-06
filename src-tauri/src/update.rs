@@ -12,6 +12,11 @@ use tauri::{AppHandle, Emitter, State};
 
 const API: &str = "https://api.github.com/repos/StructuralRecomposition/SRL-Structural-Recomposition-Launcher-for-Minecraft/releases/latest";
 const MIRRORS: &[&str] = &["https://gh-proxy.com/", "https://ghfast.top/"];
+/// File proxies that can also relay the GitHub API. `ghfast.top` does not
+/// currently support API paths, so keep the API list smaller than the file list.
+const API_MIRRORS: &[&str] = &["https://gh-proxy.com/"];
+const GITHUB_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(8);
+const MIRROR_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(25);
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -29,6 +34,9 @@ pub struct UpdateInfo {
     pub latest_version: String,
     pub install_kind: String,
     pub available: bool,
+    /// True when the GitHub API was unreachable and the metadata came from a
+    /// mirror. Downloads still verify the published SHA-256 when available.
+    pub via_mirror: bool,
     pub release_url: String,
     pub notes: String,
     pub published_at: Option<String>,
@@ -126,35 +134,78 @@ fn install_kind() -> String {
     }
 }
 
-#[tauri::command]
-pub async fn check_update(state: State<'_, AppState>) -> Result<UpdateInfo> {
-    let response = state
-        .http
-        .get(API)
+fn api_candidates() -> Vec<(String, bool)> {
+    let mut out = vec![(API.to_string(), false)];
+    for mirror in API_MIRRORS {
+        out.push((format!("{mirror}{API}"), true));
+    }
+    out
+}
+
+async fn fetch_release(client: &reqwest::Client, url: &str, mirror: bool) -> Result<GhRelease> {
+    let response = client
+        .get(url)
         .header(reqwest::header::ACCEPT, "application/vnd.github+json")
         .header("X-GitHub-Api-Version", "2022-11-28")
-        .timeout(std::time::Duration::from_secs(20))
+        .timeout(if mirror {
+            MIRROR_TIMEOUT
+        } else {
+            GITHUB_TIMEOUT
+        })
         .send()
         .await
-        .map_err(|e| AppError::new(ErrorCode::Http, format!("无法连接 GitHub：{e}")))?;
+        .map_err(|e| {
+            AppError::new(
+                ErrorCode::Http,
+                if mirror {
+                    format!("无法连接更新镜像：{e}")
+                } else {
+                    format!("无法连接 GitHub：{e}")
+                },
+            )
+        })?;
 
     let status = response.status();
     if !status.is_success() {
         let message = if status.as_u16() == 404 {
-            "GitHub 上还没有可用的 release".to_string()
+            "更新服务器上还没有可用的 release".to_string()
         } else {
-            format!("GitHub 返回 HTTP {}", status.as_u16())
+            format!("更新服务器返回 HTTP {}", status.as_u16())
         };
         return Err(AppError::new(ErrorCode::Http, message));
     }
 
-    let release: GhRelease = response
+    response
         .json()
         .await
-        .map_err(|e| AppError::new(ErrorCode::Http, format!("无法解析 release 信息：{e}")))?;
+        .map_err(|e| AppError::new(ErrorCode::Http, format!("无法解析 release 信息：{e}")))
+}
+
+#[tauri::command]
+pub async fn check_update(state: State<'_, AppState>) -> Result<UpdateInfo> {
+    let mut last_error = None;
+    let mut release = None;
+    let mut via_mirror = false;
+
+    for (url, mirror) in api_candidates() {
+        match fetch_release(&state.http, &url, mirror).await {
+            Ok(value) => {
+                release = Some(value);
+                via_mirror = mirror;
+                break;
+            }
+            Err(error) => last_error = Some(error),
+        }
+    }
+
+    let Some(release) = release else {
+        return Err(last_error
+            .unwrap_or_else(|| AppError::new(ErrorCode::Http, "无法连接 GitHub 或更新镜像")));
+    };
 
     let latest = release.tag_name.trim_start_matches('v').to_string();
     let current = current_version();
+    tracing::info!(via_mirror, latest = %latest, "update metadata fetched");
     let assets = release
         .assets
         .into_iter()
@@ -181,6 +232,7 @@ pub async fn check_update(state: State<'_, AppState>) -> Result<UpdateInfo> {
         install_kind: install_kind(),
         current_version: current,
         latest_version: latest,
+        via_mirror,
         release_url: release.html_url,
         notes: release.body.unwrap_or_default(),
         published_at: release.published_at,

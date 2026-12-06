@@ -109,6 +109,11 @@ export function UpdateDialog() {
         {asset ? <span>{t("安装包")} {formatBytes(asset.size)}</span> : null}
       </div>
 
+      {updateInfo.viaMirror ? (
+        <p className="update-mirror-hint">
+          {t("GitHub 连接失败，已通过镜像检查更新")}</p>
+      ) : null}
+
       {updateInfo.notes ? (
         <div className="update-notes">
           <MarkdownText text={updateInfo.notes} />

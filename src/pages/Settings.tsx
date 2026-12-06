@@ -336,7 +336,7 @@ export function SettingsPage() {
                 {updateInfo?.available
                   ? ` · ${t("发现新版本")} v${updateInfo.latestVersion}`
                   : updateInfo
-                    ? ` · ${t("已是最新版本")}`
+                    ? ` · ${t("已是最新版本")}${updateInfo.viaMirror ? ` · ${t("已通过镜像检查")}` : ""}`
                     : ` · ${t("每次启动自动检查 GitHub Release")}`}
               </p>
             </div>

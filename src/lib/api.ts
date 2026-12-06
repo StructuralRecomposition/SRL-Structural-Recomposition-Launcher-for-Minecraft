@@ -298,6 +298,7 @@ export interface UpdateInfo {
   latestVersion: string;
   installKind: string;
   available: boolean;
+  viaMirror: boolean;
   releaseUrl: string;
   notes: string;
   publishedAt: string | null;
