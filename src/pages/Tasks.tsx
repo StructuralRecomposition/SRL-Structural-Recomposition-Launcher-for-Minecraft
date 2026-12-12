@@ -41,8 +41,6 @@ export function TasksPage() {
       <div className="toolbar">
         <div>
           <h2>{tr("下载任务")}</h2>
-          <p className="muted">
-            {tr("进度来自实际写入的字节数；无法确定总大小时不会伪造百分比。")}</p>
         </div>
         <div className="toolbar__actions">
           <Badge tone={active.length > 0 ? "accent" : "neutral"}>{active.length} {tr("进行中")}</Badge>
@@ -56,7 +54,7 @@ export function TasksPage() {
           <EmptyState
             icon="download"
             title={tr("没有下载任务")}
-            description={tr("在版本管理中安装游戏，任务会出现在这里。所有进度均为真实数据。")}
+            description={tr("安装后显示任务")}
           />
         </Card>
       ) : (

@@ -95,7 +95,7 @@ export function MapManager({
         <EmptyState
           icon="map"
           title={t("没有地图存档")}
-          description={t("进入单人游戏并创建世界后，存档会出现在这里。也可以打开存档文件夹手动查看。")}
+          description={t("创建世界后显示在这里")}
           action={
             <Button icon="folder" onClick={() => void openSaves()}>
               {t("打开存档文件夹")}</Button>

@@ -271,8 +271,6 @@ export function VersionsPage() {
       <div className="toolbar">
         <div>
           <h2>{tr("版本管理")}</h2>
-          <p className="muted">
-            {tr("浏览 Mojang 官方版本清单，安装并管理本地版本。")}</p>
         </div>
         <div className="toolbar__actions">
           <label className="inline-check inline-check--chip" title={tr("正式版资源通常 300–600 MB、数千个文件")}>
@@ -281,7 +279,7 @@ export function VersionsPage() {
               checked={installAssets}
               onChange={(e) => setInstallAssets(e.target.checked)}
             />
-            {tr("下载资源文件（约数百 MB）")}</label>
+            {tr("下载资源文件")}</label>
           <Button icon="folder" onClick={() => void openFolder()}>
             {tr("打开 versions")}</Button>
           <Button icon="refresh" onClick={() => void load(true)} loading={loading}>
@@ -337,7 +335,6 @@ export function VersionsPage() {
               >
                 <span>{tr("最新正式版")}</span>
                 <strong>{latestRelease}</strong>
-                <small>{tr("稳定版本 · 推荐")}</small>
               </button>
               <button
                 className="latest-card latest-card--snapshot"
@@ -348,7 +345,6 @@ export function VersionsPage() {
               >
                 <span>{tr("最新快照")}</span>
                 <strong>{latestSnapshot}</strong>
-                <small>{tr("测试版本 · 可能不稳定")}</small>
               </button>
             </div>
           ) : null}
@@ -399,7 +395,7 @@ export function VersionsPage() {
               <EmptyState
                 icon="layers"
                 title={tr("没有匹配的版本")}
-                description={tr("切换上方类型标签或调整搜索关键字。")}
+                description={tr("换个关键词试试")}
               />
             ) : (
               <ul className="version-list">
@@ -497,8 +493,8 @@ export function VersionsPage() {
               title={installed.length === 0 ? tr("还没有已安装的版本") : tr("没有匹配的本地版本")}
               description={
                 installed.length === 0
-                  ? tr("切换到“下载版本”安装一个正式版或快照。")
-                  : tr("调整筛选条件或搜索关键字。")
+                  ? tr("去“下载版本”装一个")
+                  : tr("换个关键词试试")
               }
               action={
                 installed.length === 0 ? (
@@ -568,7 +564,6 @@ export function VersionsPage() {
         open={detail !== null}
         onClose={() => setDetail(null)}
         title={detail ? tr("版本详情 · {0}", [detail.id]) : ""}
-        subtitle={tr("来自本地已安装的版本元数据")}
       >
         {detail ? (
           <div className="detail-list">
@@ -624,7 +619,7 @@ export function VersionsPage() {
         open={verify !== null}
         onClose={() => setVerify(null)}
         title={tr("文件完整性检查")}
-        subtitle={verify?.ok ? tr("所有被检查的文件均通过") : tr("发现缺失或校验失败的文件")}
+        subtitle={verify?.ok ? tr("全部通过") : tr("发现缺失或校验失败")}
       >
         {verify ? (
           <>
@@ -633,9 +628,7 @@ export function VersionsPage() {
               <span>{tr("已检查")}{verify.checked} {tr("个核心文件")}</span>
               <span>{tr("资源文件")}{verify.checkedAssets} {tr("个")}</span>
             </div>
-            {verify.issues.length === 0 ? (
-              <p className="muted">{tr("客户端 JAR、库文件与资源索引均存在且哈希匹配。")}</p>
-            ) : (
+            {verify.issues.length > 0 ? (
               <ul className="issue-list">
                 {verify.issues.slice(0, 50).map((issue) => (
                   <li key={issue.path + issue.reason}>
@@ -647,7 +640,7 @@ export function VersionsPage() {
                   </li>
                 ))}
               </ul>
-            )}
+            ) : null}
           </>
         ) : null}
       </Modal>
@@ -768,7 +761,6 @@ export function VersionsPage() {
       {installTarget ? (
         <InstallVersionModal
           versionId={installTarget.id}
-          versionType={manifestTypeLabel(installTarget.type)}
           defaultAssets={installAssets}
           onClose={() => setInstallTarget(null)}
         />

@@ -555,9 +555,7 @@ export function MultiplayerPage() {
                 {online ? t("联机在线") : status.loggedIn ? t("未建房") : t("未连接")}
               </Badge>
             </>
-          ) : (
-            <Badge tone="info">{t("游客诊断")}</Badge>
-          )}
+          ) : null}
         </div>
       </div>
 
@@ -572,7 +570,7 @@ export function MultiplayerPage() {
       ) : null}
       {!status.tokenConfigured ? (
         <Notice tone="warning" title={t("先连接 52FRP")}>
-          {t("还没有连接 52FRP，先在下方粘贴 API 令牌。")}</Notice>
+          {t("在下方粘贴令牌")}</Notice>
       ) : null}
 
       <div className="mp-layout">

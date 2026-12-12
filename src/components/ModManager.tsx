@@ -180,7 +180,7 @@ export function ModManager({ instance, onClose }: { instance: Instance; onClose:
           <Icon name="alert" size={16} />
           <div>
             <strong>{t("该实例没有记录模组加载器")}</strong>
-            <p>{t("原版客户端不会加载 mods/ 中的模组。请使用 Fabric/Quilt 实例，或在加载器页安装。")}</p>
+            <p>{t("原版不会加载模组")}</p>
           </div>
         </div>
       ) : (
@@ -271,7 +271,7 @@ export function ModManager({ instance, onClose }: { instance: Instance; onClose:
         <EmptyState
           icon="plug"
           title={t("没有模组文件")}
-          description={t("把 .jar 拖进上面的区域，或点击“选择 .jar 文件”。")}
+          description={t("拖入或选择 .jar")}
         />
       ) : (
         <ul className="mod-list">

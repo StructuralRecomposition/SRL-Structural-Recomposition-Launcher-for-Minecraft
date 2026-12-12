@@ -30,10 +30,10 @@ interface ChatItem {
 }
 
 const QUICK_PROMPTS = [
-  t("分析当前实例最近一次崩溃，直接告诉我最可能的原因和怎么修。"),
-  t("当前实例启动就崩，帮我看看日志和崩溃报告。"),
-  t("搜索适合当前版本的性能优化模组，并告诉我推荐哪一个。"),
-  t("帮我配一个适合当前版本的轻量性能整合包，先给安装计划和依赖，不要直接安装。"),
+  t("分析最近一次崩溃"),
+  t("启动就崩，帮我看日志"),
+  t("推荐性能优化模组"),
+  t("配一个轻量性能整合包"),
 ];
 
 export function AssistantPage() {
@@ -224,8 +224,6 @@ export function AssistantPage() {
           <Icon name="alert" size={16} />
           <div>
             <strong>{t("配置 DeepSeek API key 后即可对话")}</strong>
-            <p>
-              {t("鸦鸭会直接读取当前实例的崩溃报告和日志，用自然语言告诉你原因和修复方式。 本地诊断仍可在诊断中心使用。")}</p>
           </div>
           <Button size="sm" onClick={() => setPage("settings")}>
             {t("去配置")}</Button>
@@ -279,8 +277,6 @@ export function AssistantPage() {
               <div className="assistant-welcome">
                 <img src={logo} alt="" className="assistant-welcome__logo" />
                 <h3>{t("有什么可以帮你？")}</h3>
-                <p className="muted">
-                  {t("我不会让你自己看崩溃日志。直接描述现象，或者点下面的问题开始。")}</p>
                 <div className="quick-prompts quick-prompts--center">
                   {QUICK_PROMPTS.map((prompt) => (
                     <button
@@ -332,7 +328,7 @@ export function AssistantPage() {
               <div className="chat-msg chat-msg--assistant">
                 <div className="chat-msg__role">{t("鸦鸭")}</div>
                 <div className="chat-msg__body">
-                  <p className="muted">{t("正在读取你的实例信息并分析…")}</p>
+                  <p className="muted">{t("正在分析…")}</p>
                 </div>
               </div>
             ) : null}
@@ -344,7 +340,7 @@ export function AssistantPage() {
               onChange={(e) => setInput(e.target.value)}
               placeholder={
                 status?.configured
-                  ? t("描述问题，或让我分析当前实例…（⌘/Ctrl + Enter 发送）")
+                  ? t("描述问题，或让我分析…")
                   : t("配置 DeepSeek API key 后即可对话")
               }
               rows={2}
@@ -514,13 +510,7 @@ function ProposalCard({
               onChange={(e) => setConfirmed(e.target.checked)}
               disabled={busy}
             />
-            <span>
-              {t("我已核对上述内容，并了解备份与回滚方式")}<small>
-                {repair
-                  ? t("只修改 instance.json 和 mods/ 文件名，不碰存档。")
-                  : t("下载先进入临时目录并校验 SHA-1；同名文件会先备份。")}
-              </small>
-            </span>
+            <span>{t("我已核对")}</span>
           </label>
           <div className="proposal-card__actions">
             <Button

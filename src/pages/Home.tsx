@@ -137,10 +137,7 @@ export function HomePage() {
     return (
       <div className="page home-page">
         <section className="onboarding">
-          <span className="eyebrow">{tr("开始使用")}</span>
-          <h2>{tr("从第一个独立实例开始")}</h2>
-          <p className="onboarding__lead">
-            {tr("安装一个官方 Minecraft 版本，然后创建实例。每个实例拥有独立的游戏目录、Java 与内存配置。")}</p>
+          <h2>{tr("先装一个游戏版本")}</h2>
           <div className="onboarding__actions">
             <Button variant="primary" icon="layers" onClick={() => setPage("versions")}>
               {tr("安装游戏版本")}</Button>
@@ -153,7 +150,6 @@ export function HomePage() {
               <span className="setup-steps__num">01</span>
               <div>
                 <strong>{tr("安装游戏版本")}</strong>
-                <p>{tr("从 Mojang 官方源下载并逐项校验客户端、库与资源文件。")}</p>
               </div>
               <span className="setup-steps__state">{installedCount > 0 ? tr("已完成") : tr("未开始")}</span>
             </li>
@@ -161,7 +157,6 @@ export function HomePage() {
               <span className="setup-steps__num">02</span>
               <div>
                 <strong>{tr("创建游戏实例")}</strong>
-                <p>{tr("为实例指定内存、Java 与启动参数，不同实例互不影响。")}</p>
               </div>
               <span className="setup-steps__state">{tr("等待版本")}</span>
             </li>
@@ -169,7 +164,6 @@ export function HomePage() {
               <span className="setup-steps__num">03</span>
               <div>
                 <strong>{tr("添加账号并启动")}</strong>
-                <p>{tr("离线档案可以在本地启动游戏，但不会被当作已验证的正版账号。")}</p>
               </div>
               <span className="setup-steps__state">{accounts.length > 0 ? tr("已完成") : tr("未开始")}</span>
             </li>
@@ -303,7 +297,6 @@ export function HomePage() {
             <Icon name="user" size={17} />
             <div>
               <strong>{tr("还没有可用账号")}</strong>
-              <p>{tr("离线档案可以在本地启动游戏，但不会被当作已验证的正版账号。")}</p>
             </div>
             <Button size="sm" onClick={() => setPage("accounts")}>
               {tr("添加账号")}</Button>
@@ -316,7 +309,6 @@ export function HomePage() {
           <div className="card-head">
             <div>
               <h3>{tr("启动日志")}</h3>
-              <p>{tr("来自游戏进程的真实 stdout / stderr，令牌已脱敏。")}</p>
             </div>
             <div className="card-head__actions">
               <Button size="sm" variant="ghost" onClick={() => setLogOpen((v) => !v)}>
@@ -342,7 +334,7 @@ export function HomePage() {
                 )}
               </pre>
             ) : (
-              <p className="console console--empty">{tr("启动游戏后，日志会显示在这里。")}</p>
+              <p className="console console--empty">{tr("启动后显示日志")}</p>
             )
           ) : (
             <button className="console-preview" onClick={() => setLogOpen(true)}>
@@ -356,7 +348,6 @@ export function HomePage() {
           <div className="card-head">
             <div>
               <h3>{tr("最近活动")}</h3>
-              <p>{tr("下载与安装任务的真实状态。")}</p>
             </div>
             <Button size="sm" variant="ghost" onClick={() => setPage("tasks")}>
               {tr("全部")}</Button>
@@ -365,7 +356,7 @@ export function HomePage() {
             <EmptyState
               icon="download"
               title={tr("还没有任务")}
-              description={tr("安装版本或校验文件后，这里会显示真实的任务记录。")}
+              description={tr("安装版本后显示任务")}
             />
           ) : (
             <ul className="activity">

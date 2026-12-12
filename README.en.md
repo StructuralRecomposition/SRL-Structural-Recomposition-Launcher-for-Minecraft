@@ -19,14 +19,13 @@
 
 > **Microsoft login:** due to current development constraints, SRL cannot yet offer out-of-the-box Microsoft sign-in. You currently need to register your own Azure application, obtain a `client id` and enter it in Settings; the login entry is explicitly disabled until then.
 
-> **Current version: `v0.2.7-1` (0.2.7 patch 1: update mirror fallback)** — installers, screenshots and checksums are on [GitHub Releases](https://github.com/StructuralRecomposition/SRL-Structural-Recomposition-Launcher-for-Minecraft/releases/tag/v0.2.7-1).
+> **Current version: `v0.2.7-2` (UI simplification)** — installers, screenshots and checksums are on [GitHub Releases](https://github.com/StructuralRecomposition/SRL-Structural-Recomposition-Launcher-for-Minecraft/releases/tag/v0.2.7-2).
 
-### What's new in v0.2.7-1 (patch 1 of 0.2.7)
+### What's new in v0.2.7-2
 
-- **Update checks probe GitHub first.** SRL tries the GitHub API directly (8 s timeout); if the connection fails, is rate-limited, or returns an error, it retries through the `gh-proxy.com` mirror instead of leaving updates stuck behind a network error.
-- **Mirror status is visible.** The update dialog and Settings mark “checked via mirror”; downloads still try mirrors first, fall back to the official source, and always verify SHA-256.
-- **Keeps the v0.2.7 desktop launch animation.** Transparent window, light/dark themes, stable 60 fps, the original logo and the Retina edge fixes all remain.
-- **Builds.** macOS universal DMG, Windows x64 portable ZIP, Linux amd64 deb / AppImage.
+- **A quieter interface.** Page subtitles, card descriptions and repeated hints are gone; actions and state remain.
+- **Shorter update notes.** The dialog shows a few summary lines, with full notes behind a link.
+- **Same features.** Versions, instances, accounts, saves and download verification are unchanged.
 
 See [CHANGELOG.md](CHANGELOG.md) for older releases.
 
@@ -100,18 +99,21 @@ See [CHANGELOG.md](CHANGELOG.md) for older releases.
   <img src="docs/screenshots/home.png" width="49%" alt="Home" />
   <img src="docs/screenshots/instances.png" width="49%" alt="Instances" />
 </p>
+<p align="center"><sub>Home (current instance and quick launch) · Instances (create, edit, launch)</sub></p>
+
 <p align="center">
-  <img src="docs/screenshots/multiplayer.png" width="49%" alt="Multiplayer" />
+  <img src="docs/screenshots/settings.png" width="49%" alt="Settings" />
 </p>
+<p align="center"><sub>Settings (game directory, theme, mirrors, Java, API key)</sub></p>
 
 ## Download & install
 
 | Platform | File |
 |---|---|
-| macOS 10.15+ | `SRL_0.2.7-1_universal.dmg` (Intel + Apple Silicon, unsigned) |
-| Windows 10/11 x64 | `SRL_0.2.7-1_windows-x64-portable.zip` |
-| Linux x64 | `SRL_0.2.7-1_amd64.deb` |
-| Linux x64 | `SRL_0.2.7-1_amd64.AppImage` |
+| macOS 10.15+ | `SRL_0.2.7-2_universal.dmg` (Intel + Apple Silicon, unsigned) |
+| Windows 10/11 x64 | `SRL_0.2.7-2_windows-x64-portable.zip` |
+| Linux x64 | `SRL_0.2.7-2_amd64.deb` |
+| Linux x64 | `SRL_0.2.7-2_amd64.AppImage` |
 
 Checksums: `SHA256SUMS` in the release assets.
 
@@ -130,7 +132,7 @@ Extract the whole ZIP and run `Install.cmd` (no administrator rights required), 
 ### Linux
 
 ```bash
-sudo apt install ./SRL_0.2.7-1_amd64.deb
+sudo apt install ./SRL_0.2.7-2_amd64.deb
 ```
 
 or run the AppImage. WebKitGTK 4.1 and GTK 3 are required.

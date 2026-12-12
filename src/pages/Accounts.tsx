@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { api, type Account, type DeviceCodeView, type Skin } from "../lib/api";
 import { formatDate } from "../lib/format";
 import { useApp } from "../state/AppContext";
-import { Badge, Button, Card, EmptyState, Field, IconButton, Notice } from "../components/ui";
+import { Badge, Button, Card, EmptyState, Field, IconButton } from "../components/ui";
 import { Modal } from "../components/Modal";
 import { Icon } from "../components/Icon";
 import { SkinHead } from "../components/SkinPreview";
@@ -287,7 +287,7 @@ export function AccountsPage() {
           <EmptyState
             icon="user"
             title={t("还没有账号档案")}
-            description={t("添加一个离线档案即可开始。")}
+            description={t("添加一个即可")}
             action={
               <Button variant="primary" icon="plus" onClick={openAdd}>
                 {t("添加离线档案")}</Button>
@@ -365,15 +365,13 @@ export function AccountsPage() {
         <div className="card-head">
           <div>
             <h3>{t("我的皮肤")}</h3>
-            <p>{t("本地导入与正版玩家皮肤保存在启动器数据目录，不会自动上传。")}</p>
           </div>
           <Badge tone={mySkins.length > 0 ? "info" : "neutral"}>{mySkins.length} {t("个")}</Badge>
         </div>
         {skinsLoading ? (
           <p className="muted small">{t("正在读取皮肤库…")}</p>
         ) : mySkins.length === 0 ? (
-          <p className="muted small">
-            {t("还没有保存的皮肤。创建账号或点击“设置皮肤”即可导入本地 PNG 或获取正版玩家皮肤。")}</p>
+          <p className="muted small">{t("还没有皮肤")}</p>
         ) : (
           <div className="skin-library-grid">
             {mySkins.map((skin) => (
@@ -411,9 +409,6 @@ export function AccountsPage() {
         )}
       </Card>
 
-      <Notice tone="warning" title={t("Microsoft 正版登录暂时需要自行配置")}>
-        {t("因条件有限，目前需要自行注册 Azure 应用并获取 client ID 才能登录；后续会修复为开箱即用，敬请期待。")}</Notice>
-
       <Card className="microsoft-card">
         <div className="card-head">
           <div>
@@ -427,7 +422,7 @@ export function AccountsPage() {
           <div className="microsoft-setup">
             <Field
               label={t("Azure 应用 client id")}
-              hint={t("只填公开的 Application (client) ID，不是密钥。设备码流程无需密码或重定向 URI。")}
+              hint={t("公开的 Application (client) ID")}
               error={clientError}
             >
               <input
@@ -492,7 +487,6 @@ export function AccountsPage() {
           setMsDevice(null);
         }}
         title={t("Microsoft 登录")}
-        subtitle={t("在浏览器中完成授权后，这里会自动继续。")}
         footer={
           <Button
             variant="ghost"
@@ -547,7 +541,6 @@ export function AccountsPage() {
                   {t("复制")}</Button>
               </div>
             </div>
-            <p className="muted small">{msDevice.message}</p>
             <p className="device-status">
               {msStatus === "pending"
                 ? t("等待授权…")
@@ -572,7 +565,6 @@ export function AccountsPage() {
         open={open}
         onClose={() => setOpen(false)}
         title={t("添加离线档案")}
-        subtitle={t("仅用于本地游戏，不会连接 Mojang 验证。")}
         wide
         footer={
           <>

@@ -346,11 +346,8 @@ export function ResourcesPage() {
       <div className="toolbar">
         <div>
           <h2>{tr("资源")}</h2>
-          <p className="muted">
-            {tr("搜索社区资源，或为指定版本安装加载器与光影方案。")}</p>
         </div>
         <div className="toolbar__actions">
-          <Badge tone="success">{tr("Modrinth + CurseForge + 加载器")}</Badge>
           <Button icon="plus" onClick={() => setImportOpen(true)}>
             {tr("导入本地整合包")}</Button>
         </div>
@@ -376,10 +373,7 @@ export function ResourcesPage() {
           <LoaderResourcePanel />
         ) : (
           <>
-        {kind === "map" ? (
-          <p className="muted small resource-map-hint">
-            {tr("地图来源：CurseForge（内置公共 API key，无需配置）。安装到实例时会解压到 saves/，不覆盖同名存档。")}</p>
-        ) : (
+        {kind === "map" ? null : (
           <div className="resource-source-row">
             <span className="muted small">{tr("来源")}</span>
             <div className="segmented" role="radiogroup" aria-label={tr("资源来源")}>
@@ -396,11 +390,6 @@ export function ResourcesPage() {
                 </button>
               ))}
             </div>
-            <span className="muted small">
-              {source === "curseforge"
-                ? tr("CurseForge 使用内置公共 key，可直接搜索")
-                : tr("Modrinth 开放 API，无需登录")}
-            </span>
           </div>
         )}
             <div className="resource-search-row">
@@ -529,7 +518,7 @@ export function ResourcesPage() {
               <EmptyState
                 icon="search"
                 title={tr("没有找到资源")}
-                description={tr("试试更换关键词、Minecraft 版本、加载器或标签。")}
+                description={tr("换个关键词试试")}
               />
             </Card>
           ) : (
@@ -685,7 +674,7 @@ export function ResourcesPage() {
             {detail.versions.length === 0 ? (
               <div className="notice notice--warning">
                 <Icon name="alert" size={16} />
-                <p>{tr("当前筛选条件下没有可用文件。请关闭弹窗后更换 Minecraft 版本或加载器。")}</p>
+                <p>{tr("当前筛选下没有可用文件")}</p>
               </div>
             ) : (
               <ul className="resource-version-list">
@@ -891,9 +880,6 @@ function InstallDialog({ state, onClose }: { state: InstallState; onClose: () =>
   }
 
   const isModpack = state.project.kind === "modpack";
-  const isResourcepack = state.project.kind === "resourcepack";
-  const isShader = state.project.kind === "shader";
-  const isMap = state.project.kind === "map";
 
   return (
     <Modal
@@ -924,7 +910,6 @@ function InstallDialog({ state, onClose }: { state: InstallState; onClose: () =>
             <strong>{state.project.title}</strong>
             <Badge tone={typeTone(state.project.kind)}>{kindLabel(state.project.kind)}</Badge>
           </div>
-          <span className="muted small">{state.project.description}</span>
           <span className="muted small">
             {tr("文件：")}{state.file.filename} · {formatBytes(state.file.size)} {tr("· SHA-1 已提供")}</span>
         </div>
@@ -951,7 +936,7 @@ function InstallDialog({ state, onClose }: { state: InstallState; onClose: () =>
             <Icon name="alert" size={16} />
             <div>
               <strong>{tr("还没有游戏实例")}</strong>
-              <p>{tr("请先在“游戏实例”创建对应版本和加载器的实例，再安装资源。")}</p>
+              <p>{tr("先创建匹配的实例")}</p>
               <Button
                 size="sm"
                 onClick={() => {
@@ -964,7 +949,7 @@ function InstallDialog({ state, onClose }: { state: InstallState; onClose: () =>
           </div>
         ) : (
           <>
-            <Field label={tr("目标实例")} hint={tr("只显示加载器与 Minecraft 版本匹配的实例。")}>
+            <Field label={tr("目标实例")}>
               <select value={instanceId} onChange={(e) => setInstanceId(e.target.value)}>
                 <option value="">{tr("选择实例…")}</option>
                 {options.map(({ instance, ok }) => (
@@ -988,35 +973,14 @@ function InstallDialog({ state, onClose }: { state: InstallState; onClose: () =>
             {isModpack ? (
               <div className="notice notice--warning">
                 <Icon name="alert" size={16} />
-                <p>
-                  {tr("整合包会把文件写入所选实例目录，同名文件可能被覆盖。建议使用一个专门为该整合包新建的实例。")}</p>
+                <p>{tr("同名文件可能被覆盖，建议用专用实例")}</p>
               </div>
-            ) : isResourcepack ? (
-              <div className="notice">
-                <Icon name="info" size={16} />
-                <p>{tr("材质包安装后会自动写入实例的 options.txt 并启用；下次启动生效。")}</p>
-              </div>
-            ) : isShader ? (
-              <div className="notice">
-                <Icon name="info" size={16} />
-                <p>{tr("光影包会放入实例的 shaderpacks/；需要实例已安装 Iris 或 OptiFine。")}</p>
-              </div>
-            ) : isMap ? (
-              <div className="notice">
-                <Icon name="info" size={16} />
-                <p>{tr("地图会解压到实例 saves/ 下的新世界文件夹；同名存档会自动使用新名称，不会覆盖。")}</p>
-              </div>
-            ) : (
-              <div className="notice">
-                <Icon name="info" size={16} />
-                <p>{tr("模组会放入实例的 mods/，下次启动由对应加载器加载。")}</p>
-              </div>
-            )}
+            ) : null}
           </>
         )
       ) : (
         <>
-          <Field label={tr("下载目录")} hint={tr("只下载文件，不会安装到游戏。目录不存在时会自动创建。")}>
+          <Field label={tr("下载目录")} hint={tr("不会安装到游戏")}>
             <input
               className="mono"
               value={dir}
@@ -1027,7 +991,7 @@ function InstallDialog({ state, onClose }: { state: InstallState; onClose: () =>
           {isModpack ? (
             <div className="notice">
               <Icon name="info" size={16} />
-              <p>{tr("整合包会下载为 .mrpack 文件，可稍后用“导入本地整合包”安装到实例。")}</p>
+              <p>{tr("下载为 .mrpack，可稍后导入")}</p>
             </div>
           ) : null}
         </>

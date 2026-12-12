@@ -225,7 +225,7 @@ export function ShaderManager({ instance, onClose }: { instance: Instance; onClo
           <div>
             <strong>{t("原版客户端无法加载光影")}</strong>
             <p>
-              {t("光影包需要 Iris（Fabric/Quilt）或 OptiFine。请先在加载器页安装 Fabric/Quilt 并创建实例。")}</p>
+              {t("需要 Iris 或 OptiFine")}</p>
           </div>
         </div>
       ) : supported ? (
@@ -340,7 +340,7 @@ export function ShaderManager({ instance, onClose }: { instance: Instance; onClo
         <EmptyState
           icon="sun"
           title={t("没有光影包")}
-          description={t("把 .zip 光影包拖进上面的区域，或点击“选择 .zip 光影包”。")}
+          description={t("拖入或选择 .zip")}
         />
       ) : (
         <ul className="mod-list">

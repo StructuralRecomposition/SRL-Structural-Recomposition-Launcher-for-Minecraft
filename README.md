@@ -21,14 +21,13 @@
 
 **English:** SRL (Structural Recomposition Launcher) is an independent, local-first Minecraft: Java Edition launcher built with Rust, Tauri 2, React and TypeScript. It focuses on verifiable downloads, real process launching, clear diagnostics, and honest capability boundaries. No telemetry, no proprietary game files, MIT licensed.
 
-> **当前版本：`v0.2.7-1`（0.2.7 补丁 1：更新镜像回退）** · 使用 52FRP 开放 API；安装包、截图与校验值见 [GitHub Releases](https://github.com/StructuralRecomposition/SRL-Structural-Recomposition-Launcher-for-Minecraft/releases/tag/v0.2.7-1)。
+> **当前版本：`v0.2.7-2`（界面精简）** · 使用 52FRP 开放 API；安装包、截图与校验值见 [GitHub Releases](https://github.com/StructuralRecomposition/SRL-Structural-Recomposition-Launcher-for-Minecraft/releases/tag/v0.2.7-2)。
 
-### v0.2.7-1 更新内容（0.2.7 第 1 个补丁）
+### v0.2.7-2 更新内容
 
-- **更新检查会探测 GitHub 连接。** 先直连 GitHub API（8 秒超时）；连接失败、被限流或返回错误时，自动改用 `gh-proxy.com` 镜像重新获取 Release 信息，不再因为网络问题卡住更新。
-- **镜像状态可见。** 更新弹窗与设置页会标注“已通过镜像检查”；更新包下载继续镜像优先、官方源回退，并始终校验 SHA-256。
-- **延续 v0.2.7 桌面启动动画。** 透明窗口、深浅双主题、稳定 60fps、原版 Logo 与 Retina 边缘修复全部保留。
-- **构建。** macOS Universal DMG、Windows x64 便携 ZIP、Linux amd64 deb / AppImage。
+- **界面更安静。** 删除页面副标题、卡片说明和重复提示，只保留操作与状态。
+- **更新提示更短。** 弹窗最多显示几条摘要，完整说明点链接查看。
+- **功能不变。** 版本、实例、账号、存档与下载校验全部保留。
 
 历史更新见 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -191,21 +190,14 @@
 
 <p align="center">
   <img src="docs/screenshots/home.png" width="49%" alt="SRL 首页" />
-  <img src="docs/screenshots/multiplayer.png" width="49%" alt="SRL Minecraft 联机" />
+  <img src="docs/screenshots/instances.png" width="49%" alt="SRL 游戏实例" />
 </p>
-<p align="center"><sub>首页 · Minecraft 联机（52FRP 创建房间与帮助教程）</sub></p>
+<p align="center"><sub>首页（当前实例与快速启动） · 游戏实例（创建、编辑与启动）</sub></p>
 
 <p align="center">
-  <img src="docs/screenshots/resources.png" width="49%" alt="SRL 资源页" />
-  <img src="docs/screenshots/versions.png" width="49%" alt="SRL 版本管理" />
+  <img src="docs/screenshots/settings.png" width="49%" alt="SRL 设置" />
 </p>
-<p align="center"><sub>资源（Modrinth / CurseForge） · 版本管理（安装、检查与实例）</sub></p>
-
-<p align="center">
-  <img src="docs/screenshots/java.png" width="49%" alt="SRL Java 环境" />
-  <img src="docs/screenshots/assistant.png" width="49%" alt="SRL 鸦鸭" />
-</p>
-<p align="center"><sub>Java 环境（自动发现与 Temurin 安装） · 鸦鸭（测试中）</sub></p>
+<p align="center"><sub>设置（游戏目录、主题、镜像、Java 与 API key）</sub></p>
 
 侧栏包含 11 个页面，均为真实功能入口：
 
@@ -225,21 +217,21 @@
 
 ## 下载与安装
 
-### v0.2.7-1 下载
+### v0.2.7-2 下载
 
 已构建好的安装包直接放在 GitHub Release，点开即可下载：
 
-**https://github.com/StructuralRecomposition/SRL-Structural-Recomposition-Launcher-for-Minecraft/releases/tag/v0.2.7-1**
+**https://github.com/StructuralRecomposition/SRL-Structural-Recomposition-Launcher-for-Minecraft/releases/tag/v0.2.7-2**
 
 | 平台 | 文件 | 说明 |
 |---|---|---|
-| macOS 10.15+ | `SRL_0.2.7-1_universal.dmg` | Intel + Apple Silicon，未签名、未公证 |
-| Windows 10/11 x64 | `SRL_0.2.7-1_windows-x64-portable.zip` | 需要 WebView2 Runtime；解压后运行 `Install.cmd` |
-| Linux x64 | `SRL_0.2.7-1_amd64.deb` | 需要 WebKitGTK 4.1 等运行库 |
-| Linux x64 | `SRL_0.2.7-1_amd64.AppImage` | 免安装；需要 FUSE 或 `--appimage-extract-and-run` |
+| macOS 10.15+ | `SRL_0.2.7-2_universal.dmg` | Intel + Apple Silicon，未签名、未公证 |
+| Windows 10/11 x64 | `SRL_0.2.7-2_windows-x64-portable.zip` | 需要 WebView2 Runtime；解压后运行 `Install.cmd` |
+| Linux x64 | `SRL_0.2.7-2_amd64.deb` | 需要 WebKitGTK 4.1 等运行库 |
+| Linux x64 | `SRL_0.2.7-2_amd64.AppImage` | 免安装；需要 FUSE 或 `--appimage-extract-and-run` |
 | 校验 | `SHA256SUMS` | 所有附件的 SHA-256 |
 
-> Release 附件由 [`.github/workflows/release.yml`](.github/workflows/release.yml) 在 tag 上构建；本地 `release/v0.2.7-1/` 仅保存复核副本。
+> Release 附件由 [`.github/workflows/release.yml`](.github/workflows/release.yml) 在 tag 上构建；本地 `release/v0.2.7-2/` 仅保存复核副本。
 
 ### 首次运行
 
@@ -262,7 +254,7 @@ xattr -dr com.apple.quarantine /Applications/SRL.app
 **Linux**
 
 ```bash
-sudo apt install ./SRL_0.2.7-1_amd64.deb
+sudo apt install ./SRL_0.2.7-2_amd64.deb
 ```
 
 ### 第一次使用
@@ -422,7 +414,7 @@ crates/sr-core
 - **下载校验。** 仅允许 HTTPS 与可信域名；能取得官方哈希的文件必须校验 SHA-1 / SHA-256；原子写入，失败清理。
 - **凭据隔离。** 账号令牌、DeepSeek key、CurseForge key 存入系统凭据库；日志对 `accessToken`、`refreshToken`、`Authorization` 等字段脱敏。
 - **AI 边界。** 工具调用有白名单、参数长度与轮次限制；修复与模组安装必须由用户在界面确认，执行前备份，失败回滚。
-- **不执行未验证更新。** 当前版本未实现自动更新，因此不会下载或运行任何更新包。
+- **更新校验。** 更新包必须通过 SHA-256 校验；下载失败会回退官方源或镜像，不执行未验证文件。
 
 完整安全模型与剩余风险见 [`SECURITY.md`](SECURITY.md) 与 [`research/SECURITY_REVIEW.md`](research/SECURITY_REVIEW.md)。
 

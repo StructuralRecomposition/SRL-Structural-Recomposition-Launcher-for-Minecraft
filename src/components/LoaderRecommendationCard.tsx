@@ -172,7 +172,6 @@ export function LoaderRecommendationCard() {
       <div className="card-head">
         <div>
           <h3>{tr("按版本推荐")}</h3>
-          <p>{tr("根据已安装的游戏版本检查 Fabric / Quilt / Forge / NeoForge 与光影方案。")}</p>
         </div>
         <div className="reco-toolbar">
           <select
@@ -195,7 +194,7 @@ export function LoaderRecommendationCard() {
         <EmptyState
           icon="layers"
           title={tr("需要先安装原版版本")}
-          description={tr("安装一个正式版或快照后，才能按版本推荐加载器与光影。")}
+          description={tr("先安装一个版本")}
           action={
             <Button variant="primary" icon="download" onClick={() => setPage("versions")}>
               {tr("前往版本管理")}</Button>
@@ -212,7 +211,7 @@ export function LoaderRecommendationCard() {
             {tr("重试")}</Button>
         </div>
       ) : loading && !data ? (
-        <p className="muted">{tr("正在检测兼容版本…（Quilt 官方源较慢时会等待最多 20 秒）")}</p>
+        <p className="muted">{tr("正在检测…")}</p>
       ) : (
         <div className="reco-groups">
           <div>
@@ -242,7 +241,7 @@ export function LoaderRecommendationCard() {
             <h4>{tr("光影插件")}</h4>
             <ul className="reco-list">{shaders.map(row)}</ul>
             <p className="muted small">
-              {tr("Iris 是 Fabric/Quilt 的推荐光影方案；OptiFine 需要运行官方安装器。安装 Iris 后，在实例的「光影管理」里导入 `.zip` 光影包。")}</p>
+              {tr("Iris 用于 Fabric/Quilt，OptiFine 用于 Forge")}</p>
           </div>
         </div>
       )}

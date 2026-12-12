@@ -322,7 +322,6 @@ export function InstancesPage() {
       <div className="toolbar">
         <div>
           <h2>{t("游戏实例")}</h2>
-          <p className="muted">{t("每个实例有独立的游戏目录与启动配置，互不影响。")}</p>
         </div>
         <div className="toolbar__actions">
           <Button
@@ -346,7 +345,7 @@ export function InstancesPage() {
           <EmptyState
             icon="layers"
             title={t("还没有已安装的版本")}
-            description={t("创建实例前需要先安装一个 Minecraft 版本。安装过程会真实下载并校验文件。")}
+            description={t("先安装一个版本")}
             action={
               <Button variant="primary" icon="download" onClick={() => setPage("versions")}>
                 {t("前往版本管理")}</Button>
@@ -358,7 +357,7 @@ export function InstancesPage() {
           <EmptyState
             icon="box"
             title={t("还没有游戏实例")}
-            description={t("新建一个实例，选择已安装的版本与内存配置。")}
+            description={t("选版本、分配内存即可")}
             action={
               <Button variant="primary" icon="plus" onClick={openCreate}>
                 {t("新建实例")}</Button>
@@ -498,7 +497,6 @@ export function InstancesPage() {
         open={createOpen}
         onClose={() => setCreateOpen(false)}
         title={t("新建实例")}
-        subtitle={t("实例目录创建在游戏目录的 instances/ 下。")}
         footer={
           <>
             <Button variant="ghost" onClick={() => setCreateOpen(false)}>
@@ -517,7 +515,7 @@ export function InstancesPage() {
             onChange={(e) => setName(e.target.value)}
           />
         </Field>
-        <Field label={t("Minecraft 版本")} hint={t("仅列出本地已安装的版本")}>
+        <Field label={t("Minecraft 版本")}>
           <select value={versionId} onChange={(e) => setVersionId(e.target.value)}>
             {versions.map((v) => (
               <option key={v.id} value={v.id}>
@@ -527,7 +525,7 @@ export function InstancesPage() {
             ))}
           </select>
         </Field>
-        <Field label={t("最大内存 (MB)")} hint={t("范围 512 - 65536")}>
+        <Field label={t("最大内存 (MB)")}>
           <input
             type="number"
             min={512}
@@ -545,6 +543,7 @@ export function InstancesPage() {
         onClose={() => setEditing(null)}
         title={t("实例设置")}
         subtitle={editing ? `${editing.name} · ${editing.versionId}` : ""}
+        wide
         footer={
           <>
             <Button variant="ghost" onClick={() => setEditing(null)}>
@@ -569,7 +568,7 @@ export function InstancesPage() {
             />
           </Field>
         </div>
-        <Field label={t("Java 可执行文件")} hint={t("留空即可：启动器按版本自动匹配（1.12.2→Java 8，1.21.1→Java 21，26.3→Java 25），不会用 Java 25 硬跑旧版本")}>
+        <Field label={t("Java 可执行文件")} hint={t("留空自动匹配")}>
           <select value={editJava} onChange={(e) => setEditJava(e.target.value)}>
             <option value="">{t("自动选择")}</option>
             {javasSorted.map((j) => (
@@ -583,7 +582,7 @@ export function InstancesPage() {
           </select>
         </Field>
         <div className="form-grid">
-          <Field label={t("账号")} hint={t("留空则跟随当前账号")}>
+          <Field label={t("账号")}>
             <select value={editAccount} onChange={(e) => setEditAccount(e.target.value)}>
               <option value="">{t("跟随当前账号")}</option>
               {(bootstrap?.accounts ?? []).map((a) => (
@@ -593,7 +592,7 @@ export function InstancesPage() {
               ))}
             </select>
           </Field>
-          <Field label={t("窗口分辨率")} hint={t("留空使用游戏默认；宽 320-7680，高 240-4320")}>
+          <Field label={t("窗口分辨率")} hint={t("留空使用游戏默认")}>
             <div className="resolution-inputs">
               <input
                 type="number"
@@ -616,10 +615,10 @@ export function InstancesPage() {
           </Field>
         </div>
         <div className="form-grid">
-          <Field label={t("额外 JVM 参数")} hint={t("每行一个，原样传给 Java")}>
+          <Field label={t("额外 JVM 参数")} hint={t("每行一个")}>
             <textarea rows={4} value={editJvm} onChange={(e) => setEditJvm(e.target.value)} placeholder="-Dfoo=bar" />
           </Field>
-          <Field label={t("额外游戏参数")} hint={t("每行一个，追加到主类之后")}>
+          <Field label={t("额外游戏参数")} hint={t("每行一个")}>
             <textarea rows={4} value={editGame} onChange={(e) => setEditGame(e.target.value)} placeholder="--demo" />
           </Field>
         </div>

@@ -2,16 +2,16 @@
 
 [简体中文](README.md) · **English**
 
-Current source version: **v0.2.7-1** (patch 1 of `0.2.7` · update mirror fallback · keeps the desktop launch animation and light/dark themes)
+Current source version: **v0.2.7-2** (UI simplification · less text · shorter update notes)
 
 GitHub Releases is authoritative; this directory only keeps local verification artifacts and notes.
 
 | Platform | File |
 |---|---|
-| macOS (Intel + Apple Silicon) | `SRL_0.2.7-1_universal.dmg` |
-| Windows 10/11 x64 | `SRL_0.2.7-1_windows-x64-portable.zip` |
-| Linux x64 (Debian / Ubuntu) | `SRL_0.2.7-1_amd64.deb` |
-| Linux x64 (universal) | `SRL_0.2.7-1_amd64.AppImage` |
+| macOS (Intel + Apple Silicon) | `SRL_0.2.7-2_universal.dmg` |
+| Windows 10/11 x64 | `SRL_0.2.7-2_windows-x64-portable.zip` |
+| Linux x64 (Debian / Ubuntu) | `SRL_0.2.7-2_amd64.deb` |
+| Linux x64 (universal) | `SRL_0.2.7-2_amd64.AppImage` |
 
 Checksums are in `SHA256SUMS`.
 
@@ -32,7 +32,7 @@ Extract the whole ZIP and run `Install.cmd` (no administrator rights needed), or
 ### Linux
 
 ```bash
-sudo apt install ./SRL_0.2.7-1_amd64.deb
+sudo apt install ./SRL_0.2.7-2_amd64.deb
 ```
 
 or run the AppImage. WebKitGTK 4.1 and GTK 3 are required.
@@ -42,11 +42,10 @@ or run the AppImage. WebKitGTK 4.1 and GTK 3 are required.
 - Installers are built by GitHub Actions on the matching tag. Local files are for verification only and do not replace release assets.
 - This release is unsigned and not notarized; verify downloads against `SHA256SUMS` in the release assets.
 
-## What's new in v0.2.7-1
+## What's new in v0.2.7-2
 
-- Update checks probe the GitHub API first (8 s timeout); on failure, rate limiting or an error they automatically use the `gh-proxy.com` mirror.
-- The update dialog and Settings show “checked via mirror”; downloads still prefer mirrors, fall back to the official source and verify SHA-256.
-- Keeps the v0.2.7 desktop launch animation, light/dark themes and 60 fps work.
+- Less UI copy: page subtitles, card descriptions and repeated hints are removed.
+- The update dialog shows a few summary lines, with full notes behind a link.
 - macOS universal DMG, Windows x64 portable ZIP, Linux deb / AppImage.
 
 ## Data locations

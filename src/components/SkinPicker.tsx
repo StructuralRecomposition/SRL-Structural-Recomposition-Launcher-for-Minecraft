@@ -324,8 +324,6 @@ export function SkinPicker({
           >
             {t("不设置皮肤")}</Button>
         ) : null}
-        <p className="muted skin-note">
-          {t("模型只影响手臂宽度。正版账号上传皮肤时会写入官方皮肤服务；离线档案使用本机资源包，手臂模型由客户端决定。")}</p>
       </aside>
     </div>
   );

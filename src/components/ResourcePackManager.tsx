@@ -285,7 +285,7 @@ export function ResourcePackManager({
         <EmptyState
           icon="palette"
           title={t("没有材质包")}
-          description={t("把 .zip 材质包拖进上面的区域，或点击“选择 .zip 材质包”。")}
+          description={t("拖入或选择 .zip")}
         />
       ) : (
         <ul className="mod-list">

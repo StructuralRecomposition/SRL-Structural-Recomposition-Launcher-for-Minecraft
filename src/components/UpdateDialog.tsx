@@ -4,8 +4,54 @@ import { formatBytes } from "../lib/format";
 import { useApp } from "../state/AppContext";
 import { Button, ProgressBar } from "./ui";
 import { Modal } from "./Modal";
-import { MarkdownText } from "./MarkdownText";
 import { t } from "../lib/i18n";
+
+
+/** App Store 风格：只保留第一组短句，不整篇展开 Release 说明。 */
+function summarizeNotes(notes: string, max = 4): string[] {
+  const clean = (line: string) =>
+    line
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .replace(/[*_`]/g, "")
+      .replace(/^新增[：:]\s*/, "")
+      .trim();
+
+  const lines = notes.replace(/\r/g, "").split("\n");
+  const bullets: string[] = [];
+  let inBlock = false;
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) {
+      if (inBlock) break;
+      continue;
+    }
+    const match = /^[-*+]\s+(.+)$/.exec(line);
+    if (match) {
+      inBlock = true;
+      bullets.push(clean(match[1]));
+      continue;
+    }
+    if (inBlock) break;
+  }
+
+  const source = bullets.length
+    ? bullets
+    : lines
+        .map((line) => line.trim())
+        .filter(
+          (line) =>
+            line &&
+            !/^#{1,6}\s/.test(line) &&
+            !/^[|>!]/.test(line) &&
+            !/^```/.test(line),
+        )
+        .map(clean);
+
+  return [...new Set(source)]
+    .filter((line) => line.length >= 4 && !/[：:]$/.test(line))
+    .slice(0, max)
+    .map((line) => (line.length > 46 ? `${line.slice(0, 46).trimEnd()}…` : line));
+}
 
 
 function pickAsset(platform: string, assets: UpdateAsset[]): UpdateAsset | null {
@@ -84,6 +130,7 @@ export function UpdateDialog() {
   }
 
   const percent = progress && progress.total > 0 ? progress.percent : null;
+  const highlights = updateInfo.notes ? summarizeNotes(updateInfo.notes) : [];
 
   return (
     <Modal
@@ -93,36 +140,40 @@ export function UpdateDialog() {
       }}
       title={t("发现新版本")}
       subtitle={`v${updateInfo.currentVersion} → v${updateInfo.latestVersion}`}
-      wide
       footer={
         <>
           <Button variant="ghost" onClick={() => setUpdateOpen(false)} disabled={Boolean(busy)}>
             {t("稍后")}</Button>
           <Button variant="primary" onClick={() => void install()} loading={Boolean(busy)} disabled={!asset}>
-            {busy === "apply" ? t("正在安装…") : t("下载并安装")}</Button>
+            {busy === "apply" ? t("正在安装…") : t("更新")}</Button>
         </>
       }
     >
-      <div className="update-meta">
-        <span>{t("当前版本")} <strong>v{updateInfo.currentVersion}</strong></span>
-        <span>{t("最新版本")} <strong>v{updateInfo.latestVersion}</strong></span>
-        {asset ? <span>{t("安装包")} {formatBytes(asset.size)}</span> : null}
-      </div>
-
-      {updateInfo.viaMirror ? (
-        <p className="update-mirror-hint">
-          {t("GitHub 连接失败，已通过镜像检查更新")}</p>
+      {highlights.length > 0 ? (
+        <div className="update-notes">
+          <p className="update-notes__title">{t("本次更新")}</p>
+          <ul className="update-highlights">
+            {highlights.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            className="update-more"
+            onClick={() => void api.openTrustedUrl(updateInfo.releaseUrl)}
+          >
+            {t("查看完整说明")}
+          </button>
+        </div>
       ) : null}
 
-      {updateInfo.notes ? (
-        <div className="update-notes">
-          <MarkdownText text={updateInfo.notes} />
-        </div>
+      {updateInfo.viaMirror ? (
+        <p className="update-mirror-hint">{t("经镜像检查")}</p>
       ) : null}
 
       {!asset ? (
         <div className="update-fallback">
-          <p className="form-error">{t("当前平台没有可用的安装包，请前往 Release 页面手动下载。")}</p>
+          <p className="form-error">{t("请前往 Release 页面手动下载")}</p>
           <Button size="sm" onClick={() => void api.openTrustedUrl(updateInfo.releaseUrl)}>
             {t("打开 Release 页面")}</Button>
         </div>

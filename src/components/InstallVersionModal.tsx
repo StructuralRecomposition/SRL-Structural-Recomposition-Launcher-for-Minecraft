@@ -33,12 +33,10 @@ const LOADER_KIND: Record<Exclude<LoaderId, "none">, string> = {
 
 export function InstallVersionModal({
   versionId,
-  versionType,
   defaultAssets,
   onClose,
 }: {
   versionId: string;
-  versionType: string;
   defaultAssets: boolean;
   onClose: () => void;
 }) {
@@ -281,7 +279,6 @@ export function InstallVersionModal({
       open
       onClose={installing ? () => undefined : onClose}
       title={tr("安装 Minecraft {0}", [versionId])}
-      subtitle={tr("{0} · 可同时安装模组加载器与光影", [versionType])}
       wide
       footer={
         <>
@@ -296,8 +293,7 @@ export function InstallVersionModal({
         <label className="install-option">
           <input type="checkbox" checked={assets} onChange={(e) => setAssets(e.target.checked)} />
           <span>
-            <strong>{tr("下载资源文件（约数百 MB）")}</strong>
-            <small>{tr("缺少资源会影响声音与部分贴图；之后可重新安装补齐。")}</small>
+            <strong>{tr("下载资源文件")}</strong>
           </span>
         </label>
         {alreadyInstalled ? (
@@ -305,14 +301,13 @@ export function InstallVersionModal({
             <Badge tone="success">{tr("游戏本体已安装")}</Badge>
             <span>
               <strong>{tr("仅安装加载器或光影")}</strong>
-              <small>{tr("不会重复下载已有的客户端文件。")}</small>
             </span>
           </div>
         ) : null}
       </div>
 
       <div className="form-grid">
-        <Field label={tr("模组加载器")} hint={tr("不选则安装原版；选择后会把加载器与游戏一起装好")}>
+        <Field label={tr("模组加载器")}>
           <select
             value={loader}
             onChange={(e) => setLoader(e.target.value as LoaderId)}
@@ -343,7 +338,7 @@ export function InstallVersionModal({
       </div>
 
       <div className="form-grid">
-        <Field label={tr("光影插件")} hint={tr("Iris 用于 Fabric/Quilt，OptiFine 用于 Forge")}>
+        <Field label={tr("光影插件")}>
           <select
             value={shader}
             onChange={(e) => setShader(e.target.value as ShaderId)}
@@ -384,7 +379,7 @@ export function InstallVersionModal({
           disabled={installing || shader !== "none"}
         />
         <span>
-          {tr("安装完成后创建实例")}<small>{tr("光影会安装到实例的 mods/ 或 shaderpacks/")}</small>
+          {tr("安装完成后创建实例")}
         </span>
       </label>
 

@@ -646,7 +646,7 @@ describe("SR Launcher UI", () => {
     await screen.findByText("生存世界", {}, { timeout: 3000 });
     fireEvent.click(screen.getByRole("button", { name: "下载任务" }));
     expect(await screen.findByText("没有下载任务")).toBeInTheDocument();
-    expect(screen.getByText(/所有进度均为真实数据/)).toBeInTheDocument();
+    expect(screen.getByText(/安装后显示任务/)).toBeInTheDocument();
   });
 
   it("shows the 52FRP connection guidance when no token is configured", async () => {
@@ -742,7 +742,7 @@ describe("SR Launcher UI", () => {
     const dialog = screen.getByRole("dialog");
     fireEvent.click(within(dialog).getByRole("button", { name: "安装" }));
     expect(await screen.findByText("安装到实例")).toBeInTheDocument();
-    expect(await screen.findByText(/地图会解压到实例 saves/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "下载到本地" })).toBeInTheDocument();
   });
 
   it("searches mods on CurseForge after switching source", async () => {
@@ -987,7 +987,7 @@ describe("SR Launcher UI", () => {
     await screen.findByText("生存世界", {}, { timeout: 3000 });
     fireEvent.click(screen.getByRole("button", { name: "鸦鸭" }));
     expect(await screen.findByText("配置 DeepSeek API key 后即可对话")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /分析当前实例最近一次崩溃/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /分析最近一次崩溃/ })).toBeDisabled();
   });
 
   it("runs the assistant chat and confirms a repair proposal", async () => {

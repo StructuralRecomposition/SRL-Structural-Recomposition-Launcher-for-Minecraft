@@ -260,12 +260,11 @@ export function SettingsPage() {
           <div className="card-head">
             <div>
               <h3>{t("游戏与下载")}</h3>
-              <p>{t("版本、库、资源与实例都存放在游戏目录下。")}</p>
             </div>
           </div>
           <Field
             label={t("游戏目录")}
-            hint={t("更改后，新的安装与实例使用新目录；已有实例保留其原始路径。")}
+            hint={t("已有实例路径不变")}
           >
             <input
               className="mono"
@@ -274,7 +273,7 @@ export function SettingsPage() {
             />
           </Field>
           <div className="form-grid">
-            <Field label={t("并发下载数")} hint={t("1 - 16，当前建议 {0} 个连接", [form.maxConcurrentDownloads])}>
+            <Field label={t("并发下载数")} hint={t("1 - 16")}>
               <input
                 type="number"
                 min={1}
@@ -283,7 +282,7 @@ export function SettingsPage() {
                 onChange={(e) => patch({ maxConcurrentDownloads: Number(e.target.value) })}
               />
             </Field>
-            <Field label={t("界面主题")} hint={t("主题立即预览，点击保存后持久化。")}>
+            <Field label={t("界面主题")}>
               <select
                 value={theme}
                 onChange={(e) => {
@@ -297,7 +296,7 @@ export function SettingsPage() {
               </select>
             </Field>
           </div>
-          <Field label={t("界面语言")} hint={t("默认简体中文；切换后界面会重新加载。")}>
+          <Field label={t("界面语言")}>
             <select
               value={normalizeLanguage(form.language)}
               onChange={(e) => patch({ language: e.target.value })}
@@ -309,7 +308,6 @@ export function SettingsPage() {
           <details className="settings-disclosure settings-disclosure--inline">
             <summary>
               <span className="settings-disclosure__title">{t("下载与皮肤")}</span>
-              <span className="settings-disclosure__hint">{t("资源文件 · 离线皮肤")}</span>
             </summary>
             <div className="settings-disclosure__body">
               <Toggle
@@ -317,14 +315,12 @@ export function SettingsPage() {
                 checked={form.downloadAssetsOnInstall}
                 onChange={(v) => patch({ downloadAssetsOnInstall: v })}
                 label={t("安装版本时默认下载资源文件")}
-                description={t("资源文件约数百 MB，但缺少资源会影响声音与贴图。安装时可逐次覆盖此选项。")}
               />
               <Toggle
                 id="offline-skin"
                 checked={form.applyOfflineSkin}
                 onChange={(v) => patch({ applyOfflineSkin: v })}
                 label={t("为离线账号应用本地皮肤")}
-                description={t("启动时把所选皮肤写入实例的 resourcepacks 并启用本地资源包。仅本机可见，会覆盖默认皮肤贴图，无法改变手臂模型。")}
               />
             </div>
           </details>
@@ -332,12 +328,12 @@ export function SettingsPage() {
             <div>
               <strong>{t("启动器更新")}</strong>
               <p>
-                {t("当前版本")} v{bootstrap.appVersion}
+                v{bootstrap.appVersion}
                 {updateInfo?.available
-                  ? ` · ${t("发现新版本")} v${updateInfo.latestVersion}`
+                  ? ` · ${t("有新版本")} v${updateInfo.latestVersion}`
                   : updateInfo
-                    ? ` · ${t("已是最新版本")}${updateInfo.viaMirror ? ` · ${t("已通过镜像检查")}` : ""}`
-                    : ` · ${t("每次启动自动检查 GitHub Release")}`}
+                    ? ` · ${t("已是最新版本")}`
+                    : ""}
               </p>
             </div>
             {updateInfo?.available ? <Badge tone="accent">{t("可更新")}</Badge> : null}
@@ -358,18 +354,15 @@ export function SettingsPage() {
               <Badge tone="success">{t("官方源 + 国内镜像")}</Badge>
             </summary>
             <div className="settings-disclosure__body">
-              <p className="settings-disclosure__desc">
-                {t("默认只信任官方 HTTPS 域名；镜像仅改变下载地址，不绕过校验。")}</p>
               <Toggle
                 id="use-mirror"
                 checked={form.useMirror}
                 onChange={(v) => patch({ useMirror: v })}
                 label={t("优先使用国内镜像（BMCLAPI / TUNA）")}
-                description={t("Fabric、Maven 与 Temurin 下载优先走国内镜像，失败时自动回退官方源；SHA-1 / SHA-256 校验不变。")}
               />
               <Field
                 label={t("Microsoft 登录 client id")}
-                hint={t("Azure 应用的公开客户端 ID（GUID）。留空则保持登录禁用；这不是密钥。")}
+                hint={t("公开的 Application (client) ID")}
               >
                 <input
                   className="mono"
@@ -386,7 +379,6 @@ export function SettingsPage() {
           <div className="card-head">
             <div>
               <h3>{t("API 与集成")}</h3>
-              <p>{t("按需展开配置。未配置时，启动器仍可正常使用本地功能。")}</p>
             </div>
           </div>
 
@@ -400,11 +392,9 @@ export function SettingsPage() {
               </Badge>
             </summary>
             <div className="settings-disclosure__body">
-              <p className="settings-disclosure__desc">
-                {t("使用 52FRP API 访问令牌连接账户；令牌只保存在系统凭据库。")}</p>
               <Field
                 label={t("52FRP API 访问令牌")}
-                hint={t("在 52FRP 个人中心创建（以 hz_ 开头，只显示一次）。不要填账号密码或 FRPC token。")}
+                hint={t("以 hz_ 开头的 API 令牌")}
               >
                 <input
                   type="password"
@@ -450,11 +440,9 @@ export function SettingsPage() {
               </Badge>
             </summary>
             <div className="settings-disclosure__body">
-              <p className="settings-disclosure__desc">
-                {t("默认使用内置公共 key，开箱即用。个人 key 只保存在系统凭据库。")}</p>
               <Field
                 label={t("个人 API key（可选）")}
-                hint={t("只有保存个人 key 后才会读写钥匙串（macOS 可能询问一次权限）。")}
+                hint={t("可选，保存在系统凭据库")}
               >
                 <input
                   type="password"
@@ -506,8 +494,6 @@ export function SettingsPage() {
               </Badge>
             </summary>
             <div className="settings-disclosure__body">
-              <p className="settings-disclosure__desc">
-                {t("API key 只保存在系统凭据库；模型与地址写入本地设置。")}</p>
               <div className="form-grid">
                 <Field label={t("模型")}>
                   <input
@@ -516,7 +502,7 @@ export function SettingsPage() {
                     placeholder="deepseek-chat"
                   />
                 </Field>
-                <Field label={t("API 地址")} hint={t("必须是 https；默认 https://api.deepseek.com")}>
+                <Field label={t("API 地址")}>
                   <input
                     value={form.assistantBaseUrl}
                     onChange={(e) => patch({ assistantBaseUrl: e.target.value })}
@@ -527,7 +513,7 @@ export function SettingsPage() {
               </div>
               <Field
                 label="DeepSeek API key"
-                hint={t("只保存在系统凭据库，不写入 settings.json，也不会出现在日志中。")}
+                hint={t("只存系统凭据库")}
               >
                 <input
                   type="password"
@@ -574,7 +560,6 @@ export function SettingsPage() {
               <span className="settings-disclosure__title">
                 {t("数据与存储")}
               </span>
-              <span className="settings-disclosure__hint">{t("本地优先 · 无遥测")}</span>
             </summary>
             <div className="settings-disclosure__body">
               <h4>{t("存储路径")}</h4>
@@ -596,12 +581,6 @@ export function SettingsPage() {
                 <Button size="sm" variant="ghost" icon="copy" onClick={() => copy(bootstrap.paths.logsDir)}>
                   {t("复制")}</Button>
               </div>
-              <h4>{t("隐私")}</h4>
-              <ul className="plain-list">
-                <li>{t("账号档案只保存用户名与本地 UUID，令牌仅存于系统凭据库。")}</li>
-                <li>{t("诊断报告在导出前会进行预览与脱敏。")}</li>
-                <li>{t("没有内置遥测；不会自动上传任何数据。")}</li>
-              </ul>
               <div className="settings-advanced__foot">
                 <Button size="sm" variant="ghost" icon="trash" onClick={clearTasks}>
                   {t("清除已完成的任务记录")}</Button>

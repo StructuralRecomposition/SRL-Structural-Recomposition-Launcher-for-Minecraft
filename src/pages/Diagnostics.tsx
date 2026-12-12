@@ -157,7 +157,6 @@ export function DiagnosticsPage() {
       <div className="toolbar">
         <div>
           <h2>{t("诊断中心")}</h2>
-          <p className="muted">{t("检查本机环境、网络与运行日志。所有检查都在本地执行。")}</p>
         </div>
         <div className="toolbar__actions">
           <label className="inline-check inline-check--chip">
@@ -202,7 +201,6 @@ export function DiagnosticsPage() {
               <div className="card-head">
                 <div>
                   <h3>{t("环境检查")}</h3>
-                  <p>{t("错误会阻止启动，警告不阻塞但建议处理。")}</p>
                 </div>
               </div>
               <ul className="check-list">
@@ -232,7 +230,6 @@ export function DiagnosticsPage() {
               <div className="card-head">
                 <div>
                   <h3>Java</h3>
-                  <p>{t("共发现")}{report.java.length} {t("个环境。")}</p>
                 </div>
                 <Icon name="coffee" size={18} />
               </div>
@@ -240,7 +237,7 @@ export function DiagnosticsPage() {
                 <EmptyState
                   icon="coffee"
                   title={t("未发现 Java")}
-                  description={t("请在 Java 环境页面手动指定可执行文件。")}
+                  description={t("去 Java 页面添加")}
                 />
               ) : (
                 <ul className="java-mini-list">
@@ -260,7 +257,6 @@ export function DiagnosticsPage() {
             <div className="card-head">
               <div>
                 <h3>{t("运行日志")}</h3>
-                <p>{t("只列出启动器日志目录中的文件，读取时自动脱敏；启动时自动清理 14 天前的日志。")}</p>
               </div>
               <div className="toolbar__actions">
                 <span className="muted small mono">{bootstrap?.paths.logsDir}</span>
@@ -277,7 +273,7 @@ export function DiagnosticsPage() {
               <EmptyState
                 icon="terminal"
                 title={t("还没有日志")}
-                description={t("启动游戏或执行安装后，日志会写入这里。")}
+                description={t("启动后自动记录")}
               />
             ) : (
               <ul className="log-list">
@@ -317,7 +313,7 @@ export function DiagnosticsPage() {
           <EmptyState
             icon="activity"
             title={t("尚未运行诊断")}
-            description={t("点击重新检查以收集环境信息。")}
+            description={t("检查环境与网络")}
             action={
               <Button variant="primary" onClick={run}>
                 {t("开始检查")}</Button>
@@ -330,7 +326,6 @@ export function DiagnosticsPage() {
         <div className="card-head">
           <div>
             <h3>{t("崩溃报告")}</h3>
-            <p>{t("从实例的 crash-reports/ 读取；只根据报告内容分类，不臆测根因。")}</p>
           </div>
           <div className="card-head__actions">
             {instances.length > 0 ? (
@@ -361,14 +356,14 @@ export function DiagnosticsPage() {
           <EmptyState
             icon="box"
             title={t("没有游戏实例")}
-            description={t("创建实例并启动后，崩溃报告会写入实例的 crash-reports/ 目录。")}
+            description={t("没有可读取的实例")}
           />
         ) : crashes.length === 0 ? (
           <EmptyState
             icon="check"
             title={t("没有崩溃报告")}
             description={
-              crashLoading ? t("正在读取…") : t("该实例目前没有 crash-reports/*.txt。")
+              crashLoading ? t("正在读取…") : t("暂无崩溃报告")
             }
           />
         ) : (
@@ -403,7 +398,7 @@ export function DiagnosticsPage() {
         open={analysis !== null}
         onClose={() => setAnalysis(null)}
         title={analysis ? t("崩溃分析 · {0}", [analysis.fileName]) : ""}
-        subtitle={t("基于报告文本的模式匹配；未识别的崩溃会明确说明。")}
+        subtitle={t("本地分析")}
         wide
       >
         {analysis ? (
@@ -456,20 +451,10 @@ export function DiagnosticsPage() {
         ) : null}
       </Modal>
 
-      <div className="notice">
-        <Icon name="info" size={17} />
-        <div>
-          <strong>{t("DDoS 与本地优先")}</strong>
-          <p>
-            {t("本启动器不依赖自建后端；已安装版本在断网时仍可启动。客户端只使用有限并发与退避重试，不做无限轮询。任何客户端设计都无法彻底防止服务端被攻击。")}</p>
-        </div>
-      </div>
-
       <Modal
         open={logContent !== null}
         onClose={() => setLogContent(null)}
         title={logContent?.name ?? t("日志")}
-        subtitle={t("已脱敏，最多显示最后 400 行")}
         wide
         footer={
           <Button
@@ -487,7 +472,6 @@ export function DiagnosticsPage() {
         open={exported !== null}
         onClose={() => setExported(null)}
         title={t("诊断报告预览")}
-        subtitle={t("复制前请确认内容；报告不会自动上传。")}
         wide
         footer={
           <>

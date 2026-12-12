@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { api, type JavaCheck, type JavaRuntimeOptions } from "../lib/api";
 import { useApp } from "../state/AppContext";
 import { Badge, Button, Card, EmptyState, Field, ProgressBar } from "../components/ui";
-import { Icon } from "../components/Icon";
 import { formatBytes } from "../lib/format";
 import { isActive, taskProgress, taskTone, TASK_LABELS } from "../lib/task";
 import { t as tr } from "../lib/i18n";
@@ -171,8 +170,6 @@ export function JavaPage() {
       <div className="toolbar">
         <div>
           <h2>{tr("Java 环境")}</h2>
-          <p className="muted">
-            {tr("自动扫描本机 Java；也可一键下载安装 Temurin，只写入启动器数据目录，不修改系统 Java。")}</p>
         </div>
         <div className="toolbar__actions">
           {defaultJava ? (
@@ -188,8 +185,6 @@ export function JavaPage() {
         <div className="card-head">
           <div>
             <h3>{tr("下载并安装 Java")}</h3>
-            <p>
-              {tr("来源 Eclipse Temurin (Adoptium)。下载后校验 SHA-256，解压安装到启动器数据目录，不影响系统 Java。设置中开启“国内镜像”时优先走清华 TUNA，失败自动回退官方源。")}</p>
           </div>
           <Badge tone="info">{tr("一键安装")}</Badge>
         </div>
@@ -197,7 +192,7 @@ export function JavaPage() {
         <div className="inline-form">
           <Field
             label={tr("Java 版本")}
-            hint={tr("LTS：8 / 11 / 17 / 21 / 25。新版本通常需要 21 或 25，老整合包可能需要 8/17。")}
+            hint={tr("8 / 11 / 17 / 21 / 25")}
           >
             <select
               value={targetMajor}
@@ -234,11 +229,10 @@ export function JavaPage() {
         <div className="card-head">
           <div>
             <h3>{tr("手动指定 Java")}</h3>
-            <p>{tr("适用于自动扫描未覆盖的安装路径，例如自编译 JDK。")}</p>
           </div>
         </div>
         <div className="inline-form">
-          <Field label={tr("java 可执行文件路径")} error={error} hint={tr("Linux/macOS 通常为 .../bin/java，Windows 为 ...\\\\bin\\\\java.exe")}>
+          <Field label={tr("java 可执行文件路径")} error={error} hint={tr("bin/java 或 bin/java.exe")}>
             <input
               value={path}
               onChange={(e) => setPath(e.target.value)}
@@ -256,7 +250,7 @@ export function JavaPage() {
           <EmptyState
             icon="coffee"
             title={tr("未发现 Java")}
-            description={tr("安装 Java 21+（较新版本可能需要 Java 25），然后点击重新扫描，或手动指定路径。")}
+            description={tr("安装后重新扫描")}
             action={
               <Button icon="refresh" onClick={refresh} loading={busy}>
                 {tr("重新扫描")}</Button>
@@ -304,7 +298,6 @@ export function JavaPage() {
           <div className="card-head">
             <div>
               <h3>{tr("版本兼容性")}</h3>
-              <p>{tr("基于版本元数据中的 javaVersion.majorVersion 计算。")}</p>
             </div>
           </div>
           <ul className="compat-list">
@@ -329,7 +322,6 @@ export function JavaPage() {
                       >
                         Java {check.actualMajor}
                       </Badge>
-                      <span className="muted small">{check.message}</span>
                     </div>
                   ) : (
                     <span className="muted small">{tr("检查中…")}</span>
@@ -340,15 +332,6 @@ export function JavaPage() {
           </ul>
         </Card>
       ) : null}
-
-      <div className="notice">
-        <Icon name="info" size={17} />
-        <div>
-          <strong>{tr("关于自动下载 Java")}</strong>
-          <p>
-            {tr("安装包取自 Eclipse Adoptium（Temurin）公开 API，按接口提供的 SHA-256 校验后解压；只写入启动器 java/ 目录，不修改 JAVA_HOME。Temurin 使用 GPLv2 + Classpath Exception，可再分发。")}</p>
-        </div>
-      </div>
     </div>
   );
 }
