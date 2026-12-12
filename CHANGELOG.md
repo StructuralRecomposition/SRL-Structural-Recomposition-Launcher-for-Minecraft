@@ -11,6 +11,10 @@
 - 精简首页引导、实例设置、版本管理、资源安装、Java、诊断、账号、助手与设置页的说明文字。
 - 版本统一为 0.2.7-2（`Cargo.toml` / `Cargo.lock` / `package.json` / `package-lock.json` / `tauri.conf.json`）。
 
+### Security
+
+- 更新 `serde_json` 1.0.154 → 1.0.157，修复 RUSTSEC-2026-0649 / 0650 / 0659。
+
 ### Tests
 
 - 前端构建与 TypeScript 检查通过；未改变后端命令、下载校验与实例数据格式。

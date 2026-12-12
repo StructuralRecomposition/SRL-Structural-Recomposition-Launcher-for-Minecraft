@@ -4,6 +4,7 @@
 
 - 界面文字更少，常用操作更直接。
 - 更新提示更简短。
+- 更新 JSON 解析依赖，修复最新安全公告。
 - 修复了一些细节问题。
 
 ## 安装
@@ -32,6 +33,7 @@
 
 - Less text, more direct actions.
 - Shorter update notes.
+- Updated the JSON parser dependency with the latest security fixes.
 - Fixed a few details.
 
 ## Install
