@@ -828,7 +828,9 @@ describe("SR Launcher UI", () => {
     await waitFor(() => expect(download).toBeEnabled());
     fireEvent.click(download);
     expect(await screen.findByText("下载目录")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "开始下载" }));
+    const start = screen.getByRole("button", { name: "开始下载" });
+    await waitFor(() => expect(start).toBeEnabled());
+    fireEvent.click(start);
     await waitFor(() =>
       expect(invokeMock).toHaveBeenCalledWith(
         "download_loader_resource",

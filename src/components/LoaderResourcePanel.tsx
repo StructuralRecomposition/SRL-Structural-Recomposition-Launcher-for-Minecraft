@@ -333,7 +333,11 @@ function LoaderTargetDialog({
             variant="primary"
             icon="download"
             loading={starting}
-            disabled={accepted !== null}
+            disabled={
+              starting ||
+              accepted !== null ||
+              (mode === "directory" ? !dir.trim() : !instanceId)
+            }
             onClick={() => void start()}
           >
             {mode === "instance" ? tr("开始安装") : tr("开始下载")}
